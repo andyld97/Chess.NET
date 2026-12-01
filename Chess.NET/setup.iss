@@ -60,6 +60,8 @@ Source: "bin\Release\net10.0-windows\publish\Microsoft.AspNetCore.SignalR.Client
 Source: "bin\Release\net10.0-windows\publish\Microsoft.AspNetCore.SignalR.Client.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.AspNetCore.SignalR.Common.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.AspNetCore.SignalR.Protocols.Json.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\Microsoft.Bcl.AsyncInterfaces.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\Microsoft.Bcl.TimeProvider.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.DependencyInjection.Abstractions.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.DependencyInjection.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.Features.dll"; DestDir: "{app}"; Flags: ignoreversion
@@ -67,6 +69,13 @@ Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.Logging.Abstra
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.Logging.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.Options.dll"; DestDir: "{app}"; Flags: ignoreversion
 Source: "bin\Release\net10.0-windows\publish\Microsoft.Extensions.Primitives.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.IO.Pipelines.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.Text.Json.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.Threading.Channels.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.Net.ServerSentEvents.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.Text.Encodings.Web.dll"; DestDir: "{app}"; Flags: ignoreversion
+Source: "bin\Release\net10.0-windows\publish\System.Diagnostics.DiagnosticSource.dll"; DestDir: "{app}"; Flags: ignoreversion
+
 
 ; NOTE: Don't use "Flags: ignoreversion" on any shared system files
 
