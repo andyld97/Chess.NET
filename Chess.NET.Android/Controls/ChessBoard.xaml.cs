@@ -65,7 +65,7 @@ public partial class ChessBoard : ContentView
         game.OnPlaySound += Game_OnPlaySound;
         game.OnGameOver += Game_OnGameOver;
         game.StartNewGame(null, false, (Shared.Model.TimeControl)Settings.Instance.LastSelectedTimeControl);
-        RenderChessBoard(game.Board, false);        
+        RenderChessBoard(game.Board, false);
     }
 
     private async void Game_OnGameOver(GameResult result, Shared.Model.Color? colorWon)
@@ -207,7 +207,7 @@ public partial class ChessBoard : ContentView
                 {
                     Background = (Brush?)Application.Current?.Resources[dark ? "ChessDarkSquare" : "ChessLightSquare"],
                     RowSpacing = 0,
-                    ColumnSpacing = 0   
+                    ColumnSpacing = 0
                 };
 
                 if (isMirrored)
@@ -244,6 +244,19 @@ public partial class ChessBoard : ContentView
                 tap.Tapped += Tap_Tapped;
                 square.GestureRecognizers.Add(tap);
                 BoardGrid.Children.Add(square);
+
+                // Labels must be added after image (0) and circle (1), since those are accessed by index
+                if (isMirrored ? file == 8 : file == 1)
+                {
+                    var lblRank = new Label { Text = (isMirrored ? 9 - rank : rank).ToString(), Style = (Style)Resources["RankLabelStyle"] };
+                    square.Children.Add(lblRank);
+                }
+
+                if (rank == 1)
+                {
+                    var lblFile = new Label { Text = ((char)('a' + file - 1)).ToString(), Style = (Style)Resources["FileLabelStyle"] };
+                    square.Children.Add(lblFile);
+                }
 
                 _squares[file - 1, rank - 1] = new BoardSquare<Grid>(file, rank, square);
             }
@@ -392,17 +405,17 @@ public partial class ChessBoard : ContentView
         }
 
         _pieceToMove = piece;
-        var moves = piece.GetPossibleMoves(game);       
+        var moves = piece.GetPossibleMoves(game);
         foreach (var square in _squares)
-        {         
+        {
             var border = (square.Border.Children[1] as Border);
 
             var pos = new Position(square.File, square.Rank);
             if (isMirrored)
                 pos = pos.Mirror();
 
-            bool isVisible = moves.Any(p => p.Rank == pos.Rank && p.File == pos.File && !game.IsCheck(_pieceToMove.Color, _pieceToMove, p));            
-            
+            bool isVisible = moves.Any(p => p.Rank == pos.Rank && p.File == pos.File && !game.IsCheck(_pieceToMove.Color, _pieceToMove, p));
+
             if (isVisible && game.Board.GetPiece(pos) != null && square.Border.Children.FirstOrDefault() is Image img)
             {
                 // Gray out pieces a bit
@@ -420,7 +433,7 @@ public partial class ChessBoard : ContentView
             (square.Border.Children[0] as Image)?.Opacity = 1;
             (square.Border.Children[1] as Border)?.IsVisible = false;
         }
-    }   
+    }
 
     #endregion
 }
