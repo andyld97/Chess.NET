@@ -261,4 +261,7 @@
   <data name="strFailedToResign" xml:space="preserve">
     <value>Beim Aufgeben ist ein Fehler aufgetreten: {0}</value>
   </data>
+  <data name="strSquareLabels" xml:space="preserve">
+    <value>Feldbeschriftungen anzeigen</value>
+  </data>
 </root>

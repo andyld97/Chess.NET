@@ -3,6 +3,7 @@ using Chess.NET.Shared.Model;
 using Microsoft.Win32;
 using System;
 using System.Windows;
+using System.Windows.Controls;
 
 namespace Chess.NET.Controls.Dialogs
 {
@@ -27,6 +28,7 @@ namespace Chess.NET.Controls.Dialogs
             CmbDifficuluty.SelectedIndex = Settings.Instance.Difficulty;
             CmbTheme.SelectedIndex = (int)Settings.Instance.Theme;
             CmbBackground.SelectedIndex = (int)Settings.Instance.Background;
+            ChkSquareLables.IsChecked = Settings.Instance.ShowSquareLabels;
 
             isInitialized = true;
         }
@@ -106,6 +108,16 @@ namespace Chess.NET.Controls.Dialogs
             Settings.Instance.Save();
         }
 
+        private void ChkSquareLables_Checked(object sender, RoutedEventArgs e)
+        {
+            if (!isInitialized)
+                return;
+
+            Settings.Instance.ShowSquareLabels = ChkSquareLables.IsChecked!.Value;
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+        }
+
         private void Link_Click(object sender, RoutedEventArgs e)
         {
             Helper.OpenHyperlink(Link.NavigateUri.ToString());
@@ -133,6 +145,31 @@ namespace Chess.NET.Controls.Dialogs
 
             Helper.ClearBitmapCache();
             MainWindow.W_INSTANCE.Refresh();
+        }
+
+        private async void ButtonDownloadStockfish_Click(object sender, RoutedEventArgs e)
+        {
+            var button = (Button)sender;
+            button.IsEnabled = false;
+
+            try
+            {
+                var progress = new Progress<double>(p => button.Content = $"{p:P0}");
+                string path = await StockfishDownloader.DownloadAsync(progress);
+
+                TextStockfishPath.Text = path;
+                Settings.Instance.StockfishPath = path;
+                Settings.Instance.Save();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Stockfish", MessageBoxButton.OK, MessageBoxImage.Error);
+            }
+            finally
+            {
+                button.Content = "Download";
+                button.IsEnabled = true;
+            }
         }
     }
 }

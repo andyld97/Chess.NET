@@ -33,8 +33,9 @@ public partial class SettingsDialog : ContentPage
     {
         TextPlayer1.Text = Preferences.Get("Player1", Chess.NET.Android.Properties.Resources.strPlayer1);
         TextPlayer2.Text = Preferences.Get("Player2", Chess.NET.Android.Properties.Resources.strPlayer2);
+        ChkShowSquareLabels.IsChecked = Settings.Instance.ShowSquareLabels;
         ChkAutoPromote.IsChecked = Settings.Instance.AutoPromoteToQueen;
-        ChkPlaySounds.IsChecked = Settings.Instance.PlaySounds;
+        ChkPlaySounds.IsChecked = Settings.Instance.PlaySounds;        
     }
 
     private async void ButtonOK_Clicked(object sender, EventArgs e)
@@ -62,6 +63,7 @@ public partial class SettingsDialog : ContentPage
                 Preferences.Set("Background", Chess.NET.Shared.Model.Background.Sand.ToString());
         }
 
+        Preferences.Set("ShowSquareLabels", ChkShowSquareLabels.IsChecked);
         Preferences.Set("AutoPromoteToQueen", ChkAutoPromote.IsChecked);
         Preferences.Set("PlaySounds", ChkPlaySounds.IsChecked);
 

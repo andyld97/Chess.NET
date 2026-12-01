@@ -7,7 +7,7 @@
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
         xmlns:res="clr-namespace:Chess.NET.Properties" ResizeMode="NoResize"
         xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
-        Title="{x:Static res:Resources.strSettings}" Height="250" Width="400">
+        Title="{x:Static res:Resources.strSettings}" Height="350" Width="400">
     <Grid Margin="5">
         <Grid.Resources>
             <Style TargetType="{x:Type TextBlock}">
@@ -37,7 +37,8 @@
                         <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Comic}" />
                     </ComboBox>
 
-                    <CheckBox x:Name="ChkAutoPromote" Checked="ChkAutoPromote_Checked" Unchecked="ChkAutoPromote_Checked" Content="{x:Static res:Resources.strAutoPromote}" Margin="5,10,0,0" />
+                    <CheckBox x:Name="ChkSquareLables" Checked="ChkSquareLables_Checked" Unchecked="ChkSquareLables_Checked" Content="{x:Static sharedres:Resources.strSquareLabels}" Margin="5,10,0,0"  />
+                    <CheckBox x:Name="ChkAutoPromote" Checked="ChkAutoPromote_Checked" Unchecked="ChkAutoPromote_Checked" Content="{x:Static res:Resources.strAutoPromote}" Margin="5,3,0,0" />
                     <CheckBox x:Name="ChkPlaySounds" Checked="ChkPlaySounds_Checked" Unchecked="ChkPlaySounds_Checked" Content="{x:Static res:Resources.strPlaySounds}" Margin="5,3,0,0" />
                 </StackPanel>
 
@@ -111,6 +112,8 @@
                             <TextBox x:Name="TextStockfishPath" IsReadOnly="True" TextChanged="TextStockfishPath_TextChanged" />
                             <Button x:Name="ButtonOpenFileDialog" Click="ButtonOpenFileDialog_Click" Content="..." FontWeight="Bold" Margin="3" Width="50" Grid.Column="1" />
                         </Grid>
+
+                        <Button x:Name="ButtonDownloadStockfish" Click="ButtonDownloadStockfish_Click" Content="Automatisch herunterladen" FontWeight="Bold" Margin="3" Grid.Column="1" />
 
                         <TextBlock Text="{x:Static res:Resources.strDifficulty}"/>
                         <ComboBox x:Name="CmbDifficuluty" SelectionChanged="CmbDifficuluty_SelectionChanged">

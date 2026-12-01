@@ -245,17 +245,20 @@ public partial class ChessBoard : ContentView
                 square.GestureRecognizers.Add(tap);
                 BoardGrid.Children.Add(square);
 
-                // Labels must be added after image (0) and circle (1), since those are accessed by index
-                if (isMirrored ? file == 8 : file == 1)
+                if (Settings.Instance.ShowSquareLabels)
                 {
-                    var lblRank = new Label { Text = (isMirrored ? 9 - rank : rank).ToString(), Style = (Style)Resources["RankLabelStyle"] };
-                    square.Children.Add(lblRank);
-                }
+                    // Labels must be added after image (0) and circle (1), since those are accessed by index
+                    if (isMirrored ? file == 8 : file == 1)
+                    {
+                        var lblRank = new Label { Text = (isMirrored ? 9 - rank : rank).ToString(), Style = (Style)Resources["RankLabelStyle"] };
+                        square.Children.Add(lblRank);
+                    }
 
-                if (rank == 1)
-                {
-                    var lblFile = new Label { Text = ((char)('a' + file - 1)).ToString(), Style = (Style)Resources["FileLabelStyle"] };
-                    square.Children.Add(lblFile);
+                    if (rank == 1)
+                    {
+                        var lblFile = new Label { Text = ((char)('a' + file - 1)).ToString(), Style = (Style)Resources["FileLabelStyle"] };
+                        square.Children.Add(lblFile);
+                    }
                 }
 
                 _squares[file - 1, rank - 1] = new BoardSquare<Grid>(file, rank, square);

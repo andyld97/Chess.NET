@@ -51,6 +51,8 @@ namespace Chess.NET.Model
 
         public bool PlaySounds { get; set; } = true;
 
+        public bool ShowSquareLabels { get; set; } = true;
+
         public static Settings Load()
         {
             try

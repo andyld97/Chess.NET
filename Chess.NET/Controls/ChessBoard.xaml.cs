@@ -451,25 +451,28 @@ namespace Chess.NET.Controls
                     square.MouseMove += Square_MouseMove;
                     BoardGrid.Children.Add(square);
 
-                    if (file == 1 || (IsMirrored && file == 8))
+                    if (Settings.Instance.ShowSquareLabels)
                     {
-                        TextBlock txtRankLabel = new TextBlock
+                        if (file == 1 || (IsMirrored && file == 8))
                         {
-                            Text = (IsMirrored ? 9 - rank : rank).ToString() ,
-                            Style = (Style)FindResource("RankLabelStyle")
-                        };
-                        grid.Children.Add(txtRankLabel);
-                    }
+                            TextBlock txtRankLabel = new TextBlock
+                            {
+                                Text = (IsMirrored ? 9 - rank : rank).ToString(),
+                                Style = (Style)FindResource("RankLabelStyle")
+                            };
+                            grid.Children.Add(txtRankLabel);
+                        }
 
-                    if (rank == 1)
-                    {
-                        TextBlock txtFileLabel = new TextBlock
+                        if (rank == 1)
                         {
-                            Text = ((char)('a' + file - 1)).ToString(),
-                            Style = (Style)FindResource("FileLabelStyle")
-                        };
+                            TextBlock txtFileLabel = new TextBlock
+                            {
+                                Text = ((char)('a' + file - 1)).ToString(),
+                                Style = (Style)FindResource("FileLabelStyle")
+                            };
 
-                        grid.Children.Add(txtFileLabel);
+                            grid.Children.Add(txtFileLabel);
+                        }
                     }
 
                     _squares[file - 1, rank - 1] = new BoardSquare<Border>(file, rank, square);

@@ -31,6 +31,9 @@
                 <Entry x:Name="TextPlayer2" Placeholder="{x:Static res:Resources.strPleaseEnterYourName}" TextColor="{DynamicResource TextColor}" PlaceholderColor="#6B7280" BackgroundColor="Transparent"/>
             </VerticalStackLayout>
 
+            
+            <controls:LabeledCheckBox x:Name="ChkShowSquareLabels" Text="{x:Static sharedres:Resources.strSquareLabels}" />
+            
             <controls:LabeledCheckBox x:Name="ChkAutoPromote" Text="{x:Static res:Resources.strAutoPromote}" />
 
             <controls:LabeledCheckBox x:Name="ChkPlaySounds" Text="{x:Static res:Resources.strPlaySounds}" />

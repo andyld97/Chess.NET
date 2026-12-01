@@ -21,6 +21,8 @@ namespace Chess.NET.Android
 
             public static bool AutoPromoteToQueen => Preferences.Get("AutoPromoteToQueen", false);
 
+            public static bool ShowSquareLabels => Preferences.Get("ShowSquareLabels", true);
+
             public static Theme Theme => Enum.Parse<Theme>(Preferences.Get("Theme", Theme.Default.ToString()));
 
             public static Shared.Model.Background Background => Enum.Parse<Shared.Model.Background>(Preferences.Get("Background", Shared.Model.Background.Abstract.ToString()));

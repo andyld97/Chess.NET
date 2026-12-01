@@ -241,4 +241,7 @@
   <data name="strFailedToResign" xml:space="preserve">
     <value>Failed to resign: {0}</value>
   </data>
+  <data name="strSquareLabels" xml:space="preserve">
+    <value>Show Square Labels</value>
+  </data>
 </root>

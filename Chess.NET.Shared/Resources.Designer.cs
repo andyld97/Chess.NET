@@ -349,6 +349,15 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Show Square Labels ähnelt.
+        /// </summary>
+        public static string strSquareLabels {
+            get {
+                return ResourceManager.GetString("strSquareLabels", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Stalemate! ähnelt.
         /// </summary>
         public static string strStalemate {
