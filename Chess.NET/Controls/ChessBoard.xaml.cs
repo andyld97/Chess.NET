@@ -539,11 +539,9 @@ namespace Chess.NET.Controls
             if (IsMirrored)
                 search = search.Mirror();
 
-            var border =  _squares.Cast<BoardSquare<Border>>().Select(s => s.Border).FirstOrDefault(b => b.Tag is Position pos && pos == search);
+            var border = _squares.Cast<BoardSquare<Border>>().Select(s => s.Border).FirstOrDefault(b => b.Tag is Position pos && pos == search);
 
-            return (border.Child as Grid)!.Children[0] as Image;
-
-
+            return (border?.Child as Grid)!.Children[0] as Image;
         }
         #endregion
     }

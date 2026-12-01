@@ -9,7 +9,6 @@
 
 	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.0" />
-		<PackageReference Include="SkiaSharp" Version="4.156.0" />
 	</ItemGroup>
 
 	<ItemGroup>

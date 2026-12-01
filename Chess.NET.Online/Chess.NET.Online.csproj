@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Chess.NET.Rendering\Chess.NET.Rendering.csproj" />
     <ProjectReference Include="..\Chess.NET.Shared\Chess.NET.Shared.csproj" />
   </ItemGroup>
 

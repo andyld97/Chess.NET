@@ -167,7 +167,7 @@ namespace Chess.NET
         /// <param name="fileName">The file where you want it to save</param>
         /// <param name="instance">The instance to serialize</param>
         /// <param name="mode">The mode <see cref="Mode"/></param>
-        public static void Save<T>(string fileName, T instance, Mode mode = Mode.XML, Type[] additionalTypes = null)
+        public static void Save<T>(string fileName, T instance, Mode mode = Mode.XML, Type[]? additionalTypes = null)
         {
             if (mode == Mode.XML)
             {
@@ -188,7 +188,7 @@ namespace Chess.NET
         /// <param name="instance">The instance to serialize</param>
         /// <param name="encoding">The encoding which do you use</param>
         /// <returns></returns>
-        public static string SaveToString<T>(T instance, System.Text.Encoding encoding, Type[] additionalTypes = null)
+        public static string SaveToString<T>(T instance, System.Text.Encoding encoding, Type[]? additionalTypes = null)
         {
             byte[] result = Serialization.SaveToBytes<T>(instance, Mode.XML, additionalTypes);
             if (result != null)
@@ -257,7 +257,7 @@ namespace Chess.NET
         /// <param name="type">The type of the instance</param>
         /// <param name="encoding">The encoding used to convert byte-array to string</param>
         /// <returns></returns>
-        public static string SaveToString(object instance, Type type, System.Text.Encoding encoding, Type[] additionalTypes = null)
+        public static string SaveToString(object instance, Type type, System.Text.Encoding encoding, Type[]? additionalTypes = null)
         {
             if (instance != null && type != null && encoding != null)
                 return encoding.GetString(SaveToBytes(instance, type, Mode.XML, additionalTypes));

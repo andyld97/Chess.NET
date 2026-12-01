@@ -1,6 +1,5 @@
 ﻿using Chess.NET.Shared.Model;
 using SkiaSharp;
-using System.Diagnostics;
 
 namespace Chess.NET.Shared
 {
