@@ -936,6 +936,9 @@ namespace Chess.NET.Shared.Model
 
             IsGameOver = true;
             OnGameOver?.Invoke((isDisconnect ? GameResult.Disconnected : GameResult.Resign), color.InvertColor());
+
+            if (!isOnlineGame)
+                OnPlaySound?.Invoke(SoundType.Checkmate);
         }
 
         public PlayerInfo GetPlayerInformation()
