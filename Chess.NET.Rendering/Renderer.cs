@@ -172,7 +172,7 @@ namespace Chess.NET.Shared
 
         private SKBitmap LoadBitmap(string resourceName)
         {
-            var asm = typeof(Renderer).Assembly;
+            var asm = typeof(Piece).Assembly;
             using var stream = asm.GetManifestResourceStream(resourceName) ?? throw new Exception($"Missing resource: {resourceName}");
             return SKBitmap.Decode(stream);
         }

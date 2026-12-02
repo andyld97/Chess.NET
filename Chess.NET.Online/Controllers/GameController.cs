@@ -131,11 +131,18 @@ namespace Chess.NET.Online.Controllers
                         await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"[{match}]: Move {move} was made by {col}!", "Chess");
                     else
                     {
-                        var lastMove = match.Game.Moves.LastOrDefault();
-                        var renderer = new Chess.NET.Shared.Renderer(64, lastMove?.From ?? null, lastMove?.To ?? null);
-                        var image = renderer.Render((match.Game.Board as Board)!, "default", match.ClientWhite.PlayerName, match.ClientWhite.PlayerElo, match.ClientBlack.PlayerName, match.ClientBlack.PlayerElo);
+                        try
+                        {
+                            var lastMove = match.Game.Moves.LastOrDefault();
+                            var renderer = new Chess.NET.Shared.Renderer(64, lastMove?.From ?? null, lastMove?.To ?? null);
+                            var image = renderer.Render((match.Game.Board as Board)!, "default", match.ClientWhite.PlayerName, match.ClientWhite.PlayerElo, match.ClientBlack.PlayerName, match.ClientBlack.PlayerElo);
 
-                        _ = Task.Run(() => SendGameStatusAsync(image, $"{Math.Ceiling(match.Game.Moves.Count / 2.0)}. {move}"));
+                            _ = Task.Run(() => SendGameStatusAsync(image, $"{Math.Ceiling(match.Game.Moves.Count / 2.0)}. {move}"));
+                        }
+                        catch (Exception ex)
+                        {
+                            _logger.LogError("Failed to render and send game status image: " + ex);
+                        }
                     }
 
                     return Ok();
