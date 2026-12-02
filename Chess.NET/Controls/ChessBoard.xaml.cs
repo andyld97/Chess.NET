@@ -156,6 +156,17 @@ namespace Chess.NET.Controls
                 return;
             }
 
+            if (clickCounter > 0 && _pieceToMove != null)
+            {
+                // Check if the piece is still on the board (it might have been captured)
+                if (!game.Board.Pieces.Any(p => p.Color == _pieceToMove.Color && p.Type == _pieceToMove.Type && p.Position == _pieceToMove.Position))
+                {
+                    ResetDrag();
+                    RenderChessBoard(game.Board, true);
+                    return;
+                }
+            }
+
             if (e.RightButton == System.Windows.Input.MouseButtonState.Pressed)
             {
                 ResetDrag();
