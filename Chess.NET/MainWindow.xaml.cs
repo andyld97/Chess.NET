@@ -151,6 +151,9 @@ namespace Chess.NET
             if (isOnlineMatch)
                 return;
 
+            ButtonRestart.IsEnabled = true;
+            ButtonResign.Visibility = Visibility.Collapsed;
+
             await Task.Delay(250).ContinueWith(t =>
             {
                 Application.Current.Dispatcher.Invoke(() =>
@@ -269,9 +272,15 @@ namespace Chess.NET
                 }
 
                 opponent = new StockfischBot(skill, depth, Settings.Instance.StockfishPath);
+                ButtonRestart.IsEnabled = false;
+                ButtonResign.Visibility = Visibility.Visible;
             }
             else if (CmbOpponent.SelectedIndex == 1)
+            {
                 opponent = new StupidoBot();
+                ButtonRestart.IsEnabled = false;
+                ButtonResign.Visibility = Visibility.Visible;
+            }
             else if (CmbOpponent.SelectedIndex == 2)
             {
                 await StartOnlineMatchAsync();
@@ -406,8 +415,7 @@ namespace Chess.NET
             {
                 Chessboard.DisablePieces();
                 Chessboard.ResetOnline();
-                Chessboard.Game_OnGameOver(matchEnd.Result, matchEnd.ColorWins);
-                ButtonResign.Visibility = Visibility.Collapsed;
+                Chessboard.Game_OnGameOver(matchEnd.Result, matchEnd.ColorWins);             
 
                 string playerWon = string.Empty;
 
@@ -415,9 +423,10 @@ namespace Chess.NET
                     playerWon = Settings.Instance.Player1Name;
                 else if (matchEnd.ColorWins.HasValue)
                     playerWon = currentMatchInfo?.OpponentName ?? string.Empty;
-
                 currentMatchInfo = null;
-                ButtonRestart.IsEnabled = true;               
+                ButtonRestart.IsEnabled = true;
+                ButtonResign.Visibility = Visibility.Collapsed;
+
                 await _networkClient.DisconnectAsync();
 
                 await Task.Delay(50).ContinueWith(t =>
@@ -455,6 +464,12 @@ namespace Chess.NET
 
         private async void ButtonResign_Click(object sender, RoutedEventArgs e)
         {
+            if (!isOnlineMatch)
+            {
+                Chessboard.Game.Resign(Color.White, false);
+                return;
+            }
+
             try
             {
                 ArgumentNullException.ThrowIfNull(currentMatchInfo);
