@@ -169,7 +169,7 @@
     <value>Figurenstil:</value>
   </data>
   <data name="strTheme_Default" xml:space="preserve">
-    <value>Standard</value>
+    <value>Classic</value>
   </data>
   <data name="strTheme_Comic" xml:space="preserve">
     <value>Comicstil</value>
@@ -178,7 +178,7 @@
     <value>Figurenstil:</value>
   </data>
   <data name="strBackground_None" xml:space="preserve">
-    <value>Kein</value>
+    <value>Einfarbig</value>
   </data>
   <data name="strContributors" xml:space="preserve">
     <value>Mitwirkende:</value>
@@ -263,5 +263,20 @@
   </data>
   <data name="strSquareLabels" xml:space="preserve">
     <value>Feldbeschriftungen anzeigen</value>
+  </data>
+  <data name="strColor" xml:space="preserve">
+    <value>Farbe:</value>
+  </data>
+  <data name="strLightSquares" xml:space="preserve">
+    <value>Helle Felder:</value>
+  </data>
+  <data name="strDarkSquares" xml:space="preserve">
+    <value>Dunkle Felder:</value>
+  </data>
+  <data name="strHighlightSquares" xml:space="preserve">
+    <value>Markierte Felder:</value>
+  </data>
+  <data name="strResetColors" xml:space="preserve">
+    <value>Farben zurücksetzen</value>
   </data>
 </root>

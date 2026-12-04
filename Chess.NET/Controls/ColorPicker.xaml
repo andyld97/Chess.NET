@@ -1,0 +1,135 @@
+﻿<UserControl x:Class="Chess.NET.Controls.ColorPicker"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:Chess.NET.Controls"
+             mc:Ignorable="d">
+    <UserControl.Resources>
+        <DrawingBrush x:Key="Checkerboard" TileMode="Tile" Viewport="0,0,8,8" ViewportUnits="Absolute">
+            <DrawingBrush.Drawing>
+                <DrawingGroup>
+                    <GeometryDrawing Brush="White" Geometry="M0,0 H8 V8 H0 Z" />
+                    <GeometryDrawing Brush="LightGray" Geometry="M0,0 H4 V4 H8 V8 H4 V4 H0 Z" />
+                </DrawingGroup>
+            </DrawingBrush.Drawing>
+        </DrawingBrush>
+
+        <Style x:Key="SliderThumb" TargetType="Thumb">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Thumb">
+                        <Grid Width="14" Height="14" Background="Transparent">
+                            <Ellipse Stroke="#60000000" StrokeThickness="1" />
+                            <Ellipse Stroke="White" StrokeThickness="2" Margin="1" />
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="SliderTrackButton" TargetType="RepeatButton">
+            <Setter Property="Focusable" Value="False" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="RepeatButton">
+                        <Border Background="Transparent" />
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="ColorSlider" TargetType="Slider">
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Slider">
+                        <Grid Height="16" Background="Transparent">
+                            <Border Height="10" CornerRadius="5" Background="{TemplateBinding Background}" />
+                            <Track x:Name="PART_Track">
+                                <Track.DecreaseRepeatButton>
+                                    <RepeatButton Command="Slider.DecreaseLarge" Style="{StaticResource SliderTrackButton}" />
+                                </Track.DecreaseRepeatButton>
+                                <Track.Thumb>
+                                    <Thumb Style="{StaticResource SliderThumb}" />
+                                </Track.Thumb>
+                                <Track.IncreaseRepeatButton>
+                                    <RepeatButton Command="Slider.IncreaseLarge" Style="{StaticResource SliderTrackButton}" />
+                                </Track.IncreaseRepeatButton>
+                            </Track>
+                        </Grid>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </UserControl.Resources>
+
+    <Grid>
+        <ToggleButton x:Name="DropDownButton" Height="24" Padding="0" HorizontalContentAlignment="Stretch" VerticalContentAlignment="Stretch">
+            <ToggleButton.Style>
+                <Style TargetType="ToggleButton" BasedOn="{StaticResource {x:Type ToggleButton}}">
+                    <Style.Triggers>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter Property="IsHitTestVisible" Value="False" />
+                        </Trigger>
+                    </Style.Triggers>
+                </Style>
+            </ToggleButton.Style>
+            <Grid Margin="3">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Rectangle RadiusX="2" RadiusY="2" Fill="{StaticResource Checkerboard}" />
+                <Rectangle x:Name="Preview" RadiusX="2" RadiusY="2" Fill="Red" />
+                <Path Grid.Column="1" Data="M0,0 L4,4 L8,0" Stroke="Gray" StrokeThickness="1.5" Margin="6,0,3,0" VerticalAlignment="Center" />
+            </Grid>
+        </ToggleButton>
+        <Popup IsOpen="{Binding IsChecked, ElementName=DropDownButton}" PlacementTarget="{Binding ElementName=DropDownButton}" Placement="Bottom" StaysOpen="False" AllowsTransparency="True">
+            <Border Width="180" Padding="6" Background="White" BorderBrush="LightGray" BorderThickness="1" CornerRadius="4">
+                <StackPanel>
+                    <Grid x:Name="Area" Height="110" Background="Transparent" SizeChanged="Area_SizeChanged" MouseLeftButtonDown="Area_MouseLeftButtonDown" MouseMove="Area_MouseMove" MouseLeftButtonUp="Area_MouseLeftButtonUp">
+                        <Rectangle x:Name="HueLayer" Fill="Red" />
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                    <GradientStop Color="White" Offset="0" />
+                                    <GradientStop Color="#00FFFFFF" Offset="1" />
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Rectangle>
+                            <Rectangle.Fill>
+                                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                                    <GradientStop Color="#00000000" Offset="0" />
+                                    <GradientStop Color="Black" Offset="1" />
+                                </LinearGradientBrush>
+                            </Rectangle.Fill>
+                        </Rectangle>
+                        <Canvas ClipToBounds="True">
+                            <Ellipse x:Name="Marker" Width="10" Height="10" Stroke="White" StrokeThickness="2" />
+                        </Canvas>
+                    </Grid>
+
+                    <Slider x:Name="HueSlider" Style="{StaticResource ColorSlider}" Maximum="360" Margin="0,6,0,0" IsMoveToPointEnabled="True" ValueChanged="HueSlider_ValueChanged">
+                        <Slider.Background>
+                            <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                                <GradientStop Color="Red" Offset="0" />
+                                <GradientStop Color="Yellow" Offset="0.167" />
+                                <GradientStop Color="Lime" Offset="0.333" />
+                                <GradientStop Color="Cyan" Offset="0.5" />
+                                <GradientStop Color="Blue" Offset="0.667" />
+                                <GradientStop Color="Magenta" Offset="0.833" />
+                                <GradientStop Color="Red" Offset="1" />
+                            </LinearGradientBrush>
+                        </Slider.Background>
+                    </Slider>
+
+                    <Grid Margin="0,4,0,0">
+                        <Border Height="10" CornerRadius="5" Background="{StaticResource Checkerboard}" />
+                        <Slider x:Name="AlphaSlider" Style="{StaticResource ColorSlider}" Maximum="255" Value="255" IsMoveToPointEnabled="True" ValueChanged="AlphaSlider_ValueChanged" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Popup>
+    </Grid>
+</UserControl>

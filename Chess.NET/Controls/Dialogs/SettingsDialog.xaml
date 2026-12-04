@@ -6,8 +6,8 @@
         xmlns:local="clr-namespace:Chess.NET.Controls.Dialogs"
         mc:Ignorable="d" WindowStartupLocation="CenterOwner"
         xmlns:res="clr-namespace:Chess.NET.Properties" ResizeMode="NoResize"
-        xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
-        Title="{x:Static res:Resources.strSettings}" Height="350" Width="400">
+        xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared" xmlns:controls="clr-namespace:Chess.NET.Controls"
+        Title="{x:Static res:Resources.strSettings}" Height="350" Width="500">
     <Grid Margin="5">
         <Grid.Resources>
             <Style TargetType="{x:Type TextBlock}">
@@ -23,25 +23,60 @@
         <TabControl Margin="2">
             <TabItem Header="{x:Static res:Resources.strGeneral}">
                 <StackPanel>
-                    <TextBlock Text="{x:Static sharedres:Resources.strBackground}" Margin="5,2" />
-                    <ComboBox x:Name="CmbBackground" SelectionChanged="CmbBackground_SelectionChanged" Margin="5,2">
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_None}" />
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Sand}" />
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Abstract}" />
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Abstract_Purple}" />
-                    </ComboBox>
+                    <GroupBox Header="Design">
+                        <StackPanel>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{x:Static sharedres:Resources.strBackground}" Margin="5,2" />
+                                    <ComboBox x:Name="CmbBackground" SelectionChanged="CmbBackground_SelectionChanged" Margin="5,2" Height="24">
+                                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_None}" />
+                                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Sand}" />
+                                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Abstract}" />
+                                        <ComboBoxItem Content="{x:Static sharedres:Resources.strBackground_Abstract_Purple}" />
+                                    </ComboBox>
+                                </StackPanel>
 
-                    <TextBlock Text="{x:Static sharedres:Resources.strTheme}" Margin="5,2" />
-                    <ComboBox x:Name="CmbTheme" SelectionChanged="CmbTheme_SelectionChanged" Margin="5,2">
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Default}" />
-                        <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Comic}" />
-                    </ComboBox>
+                                <StackPanel x:Name="PanelBackgroundColor" Grid.Column="1">
+                                    <StackPanel>
+                                        <TextBlock Text="{x:Static sharedres:Resources.strColor}" Margin="5,2" />
+                                        <controls:ColorPicker x:Name="ColorPickerBackgroundColor" ColorChanged="ColorPickerBackgroundColor_ColorChanged"  HorizontalAlignment="Left" Margin="5,2" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Grid>
 
-                    <CheckBox x:Name="ChkSquareLables" Checked="ChkSquareLables_Checked" Unchecked="ChkSquareLables_Checked" Content="{x:Static sharedres:Resources.strSquareLabels}" Margin="5,10,0,0"  />
-                    <CheckBox x:Name="ChkAutoPromote" Checked="ChkAutoPromote_Checked" Unchecked="ChkAutoPromote_Checked" Content="{x:Static res:Resources.strAutoPromote}" Margin="5,3,0,0" />
-                    <CheckBox x:Name="ChkPlaySounds" Checked="ChkPlaySounds_Checked" Unchecked="ChkPlaySounds_Checked" Content="{x:Static res:Resources.strPlaySounds}" Margin="5,3,0,0" />
+                            <Grid ColumnDefinitions="*,*,*,Auto" Margin="5,2">
+                                <StackPanel Margin="0,0,8,0">
+                                    <TextBlock Text="{x:Static sharedres:Resources.strLightSquares}" Margin="0,0,0,4" />
+                                    <controls:ColorPicker x:Name="ColorPickerLightSquares" ColorChanged="ColorPickerLightSquares_ColorChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="1" Margin="0,0,8,0">
+                                    <TextBlock Text="{x:Static sharedres:Resources.strDarkSquares}" Margin="0,0,0,4" />
+                                    <controls:ColorPicker x:Name="ColorPickerDarkSquares" ColorChanged="ColorPickerDarkSquares_ColorChanged" />
+                                </StackPanel>
+
+                                <StackPanel Grid.Column="2" Margin="0,0,8,0">
+                                    <TextBlock Text="{x:Static sharedres:Resources.strHighlightSquares}" Margin="0,0,0,4" />
+                                    <controls:ColorPicker x:Name="ColorPickerHighlightSquares" ColorChanged="ColorPickerHighlightSquares_ColorChanged" />
+                                </StackPanel>
+
+                                <Button x:Name="ButtonResetColors" Grid.Column="3" Width="24" Height="24" VerticalAlignment="Bottom" Content="↺" FontSize="14" ToolTip="{x:Static sharedres:Resources.strResetColors}" Click="ButtonResetColors_Click" />
+                            </Grid>
+
+                            <TextBlock Text="{x:Static sharedres:Resources.strTheme}" Margin="5,2" />
+                            <ComboBox x:Name="CmbTheme" SelectionChanged="CmbTheme_SelectionChanged" Margin="5,2">
+                                <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Default}" />
+                                <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Comic}" />
+                                <ComboBoxItem Content="{x:Static sharedres:Resources.strTheme_Sahne}" />
+                            </ComboBox>
+                        </StackPanel>
+                    </GroupBox>
+                    <StackPanel>
+                        <CheckBox x:Name="ChkSquareLables" Checked="ChkSquareLables_Checked" Unchecked="ChkSquareLables_Checked" Content="{x:Static sharedres:Resources.strSquareLabels}" Margin="5,10,0,0"  />
+                        <CheckBox x:Name="ChkAutoPromote" Checked="ChkAutoPromote_Checked" Unchecked="ChkAutoPromote_Checked" Content="{x:Static res:Resources.strAutoPromote}" Margin="5,3,0,0" />
+                        <CheckBox x:Name="ChkPlaySounds" Checked="ChkPlaySounds_Checked" Unchecked="ChkPlaySounds_Checked" Content="{x:Static res:Resources.strPlaySounds}" Margin="5,3,0,0" />
+                    </StackPanel>
                 </StackPanel>
-
             </TabItem>
             <TabItem Header="{x:Static res:Resources.strPlayer}">
                 <StackPanel>

@@ -151,8 +151,11 @@ namespace Chess.NET
             if (isOnlineMatch)
                 return;
 
-            ButtonRestart.IsEnabled = true;
-            ButtonResign.Visibility = Visibility.Collapsed;
+            Application.Current.Dispatcher.Invoke(() =>
+            {
+                ButtonRestart.IsEnabled = true;
+                ButtonResign.Visibility = Visibility.Collapsed;
+            });
 
             await Task.Delay(250).ContinueWith(t =>
             {
@@ -593,6 +596,7 @@ namespace Chess.NET
         public void Refresh()
         {
             imgBackground.Background = Helper.GetBackground(Settings.Instance.Background);
+            Chessboard.InitializeSquares();
             Chessboard.RenderChessBoard(Chessboard.Game.Board, true);
         }
 

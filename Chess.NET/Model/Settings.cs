@@ -45,9 +45,17 @@ namespace Chess.NET.Model
 
         public bool AutoPromoteToQueen { get; set; } = false;
 
-        public Theme Theme { get; set; } = Theme.Default;
+        public Theme Theme { get; set; } = Theme.Sahne;
 
-        public Background Background { get; set; } = Background.Sand;   
+        public Background Background { get; set; } = Background.Sand;
+
+        public ARGBColor BackgroundColor { get; set; } = new ARGBColor(62, 50, 44);
+
+        public ARGBColor LightSquaresColor { get; set; } = new ARGBColor(102, 255, 255, 255);
+
+        public ARGBColor DarkSquaresColor { get; set; } = new ARGBColor(102, 82, 144, 208);
+
+        public ARGBColor HighlightColor { get; set; } = new ARGBColor(84, 235, 235, 140);
 
         public bool PlaySounds { get; set; } = true;
 

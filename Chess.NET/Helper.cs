@@ -77,7 +77,7 @@ namespace Chess.NET
         {
             if (background == Background.None)
             {
-                var brown = new System.Windows.Media.SolidColorBrush(System.Windows.Media.Color.FromRgb(77, 60, 60));
+                var brown = new System.Windows.Media.SolidColorBrush(Settings.Instance.BackgroundColor.ToColor());
                 brown.Freeze();
                 return brown;
             }
@@ -104,5 +104,9 @@ namespace Chess.NET
             brush.Freeze();
             return brush;
         }
+
+        public static System.Windows.Media.Color ToColor(this ARGBColor rgb) => System.Windows.Media.Color.FromArgb(rgb.A, rgb.R, rgb.G, rgb.B);
+
+        public static ARGBColor ToColor(this System.Windows.Media.Color color) => new ARGBColor(color.A, color.R, color.G, color.B); 
     }
 }

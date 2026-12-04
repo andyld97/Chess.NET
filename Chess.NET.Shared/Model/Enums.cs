@@ -27,7 +27,9 @@
     public enum Theme
     {
         Default = 0,
-        Comic = 1
+        Comic = 1,
+
+        Sahne = 2
     }
 
     public enum Background

@@ -6,14 +6,6 @@
              xmlns:local="clr-namespace:Chess.NET.Controls"
              mc:Ignorable="d">
     <UserControl.Resources>
-        <SolidColorBrush x:Key="ChessLightSquare" Color="White" Opacity="0.4" />
-
-        <LinearGradientBrush x:Key="ChessDarkSquare" StartPoint="0,0" EndPoint="0,1" Opacity="0.4">
-            <GradientStop Color="#FF5695D9" Offset="0.0"/>
-            <GradientStop Color="#FF4E8AC6" Offset="1.0"/>
-        </LinearGradientBrush>
-
-        <SolidColorBrush x:Key="ChessHighlightSquare" Color="#54EBEB8C" />
 
         <Style x:Key="FileLabelStyle" TargetType="TextBlock">
             <Setter Property="HorizontalAlignment" Value="Right" />
@@ -40,10 +32,11 @@
         </Style>
     </UserControl.Resources>
 
-    <Border Background="Transparent" Width="1000" Height="1000" BorderThickness="10" CornerRadius="10">
-        <Border.BorderBrush>
-            <SolidColorBrush Color="White" Opacity="0.6" />
-        </Border.BorderBrush>
+    <Grid Width="1000" Height="1000">
+        <Grid.Clip>
+            <RectangleGeometry Rect="0,0,1000,1000" RadiusX="10" RadiusY="10" />
+        </Grid.Clip>
+
         <Grid>
             <Grid x:Name="BoardGrid">
                 <Grid.RowDefinitions>
@@ -73,5 +66,5 @@
                 <Image x:Name="DraggedImage" Visibility="Hidden" RenderOptions.BitmapScalingMode="Fant" />
             </Canvas>
         </Grid>
-    </Border>
+    </Grid>
 </UserControl>

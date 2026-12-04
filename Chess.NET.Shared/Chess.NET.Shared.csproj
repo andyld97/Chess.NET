@@ -8,6 +8,21 @@
 	</PropertyGroup>
 
 	<ItemGroup>
+	  <None Remove="resources\icons\themes\sahne\black\Bishop.png" />
+	  <None Remove="resources\icons\themes\sahne\black\King.png" />
+	  <None Remove="resources\icons\themes\sahne\black\Knight.png" />
+	  <None Remove="resources\icons\themes\sahne\black\Pawn.png" />
+	  <None Remove="resources\icons\themes\sahne\black\Queen.png" />
+	  <None Remove="resources\icons\themes\sahne\black\Rook.png" />
+	  <None Remove="resources\icons\themes\sahne\white\Bishop.png" />
+	  <None Remove="resources\icons\themes\sahne\white\King.png" />
+	  <None Remove="resources\icons\themes\sahne\white\Knight.png" />
+	  <None Remove="resources\icons\themes\sahne\white\Pawn.png" />
+	  <None Remove="resources\icons\themes\sahne\white\Queen.png" />
+	  <None Remove="resources\icons\themes\sahne\white\Rook.png" />
+	</ItemGroup>
+
+	<ItemGroup>
 		<PackageReference Include="Microsoft.AspNetCore.SignalR.Client" Version="11.0.0" />
 	</ItemGroup>
 
@@ -36,6 +51,18 @@
 	  <EmbeddedResource Include="resources\icons\themes\default\white\Pawn.png" />
 	  <EmbeddedResource Include="resources\icons\themes\default\white\Queen.png" />
 	  <EmbeddedResource Include="resources\icons\themes\default\white\Rook.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\Bishop.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\King.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\Knight.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\Pawn.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\Queen.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\black\Rook.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\Bishop.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\King.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\Knight.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\Pawn.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\Queen.png" />
+	  <EmbeddedResource Include="resources\icons\themes\sahne\white\Rook.png" />
 	</ItemGroup>
 
 	<ItemGroup>

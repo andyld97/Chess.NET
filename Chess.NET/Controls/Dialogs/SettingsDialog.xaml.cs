@@ -12,7 +12,7 @@ namespace Chess.NET.Controls.Dialogs
     /// </summary>
     public partial class SettingsDialog : Window
     {
-        private readonly bool isInitialized = false;
+        private bool isInitialized = false;
 
         public SettingsDialog()
         {
@@ -29,6 +29,14 @@ namespace Chess.NET.Controls.Dialogs
             CmbTheme.SelectedIndex = (int)Settings.Instance.Theme;
             CmbBackground.SelectedIndex = (int)Settings.Instance.Background;
             ChkSquareLables.IsChecked = Settings.Instance.ShowSquareLabels;
+
+            // Colors
+            ColorPickerBackgroundColor.SelectedColor = Settings.Instance.BackgroundColor.ToColor();
+            ColorPickerLightSquares.SelectedColor = Settings.Instance.LightSquaresColor.ToColor();
+            ColorPickerDarkSquares.SelectedColor = Settings.Instance.DarkSquaresColor.ToColor();
+            ColorPickerHighlightSquares.SelectedColor = Settings.Instance.HighlightColor.ToColor();
+
+            PanelBackgroundColor.Visibility = (Settings.Instance.Background == Shared.Model.Background.None ? Visibility.Visible : Visibility.Collapsed);
 
             isInitialized = true;
         }
@@ -140,7 +148,11 @@ namespace Chess.NET.Controls.Dialogs
             if (!isInitialized)
                 return;
 
-            Settings.Instance.Background = (Background)CmbBackground.SelectedIndex;
+            var background = (Background)CmbBackground.SelectedIndex;
+
+            PanelBackgroundColor.Visibility = (background == Shared.Model.Background.None ? Visibility.Visible : Visibility.Collapsed);
+
+            Settings.Instance.Background = background;
             Settings.Instance.Save();
 
             Helper.ClearBitmapCache();
@@ -170,6 +182,65 @@ namespace Chess.NET.Controls.Dialogs
                 button.Content = "Download";
                 button.IsEnabled = true;
             }
+        }
+
+        private void ColorPickerLightSquares_ColorChanged(object sender, RoutedPropertyChangedEventArgs<System.Windows.Media.Color> e)
+        {
+            if (!isInitialized)
+                return;
+
+            Settings.Instance.LightSquaresColor = e.NewValue.ToColor();
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+        }
+
+        private void ColorPickerDarkSquares_ColorChanged(object sender, RoutedPropertyChangedEventArgs<System.Windows.Media.Color> e)
+        {
+            if (!isInitialized)
+                return;
+
+            Settings.Instance.DarkSquaresColor = e.NewValue.ToColor();
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+        }
+
+        private void ColorPickerBackgroundColor_ColorChanged(object sender, RoutedPropertyChangedEventArgs<System.Windows.Media.Color> e)
+        {
+            if (!isInitialized)
+                return;
+
+            Settings.Instance.BackgroundColor = e.NewValue.ToColor();
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+        }
+
+        private void ColorPickerHighlightSquares_ColorChanged(object sender, RoutedPropertyChangedEventArgs<System.Windows.Media.Color> e)
+        {
+            if (!isInitialized)
+                return;
+
+            Settings.Instance.HighlightColor = e.NewValue.ToColor();
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+        }
+
+        private void ButtonResetColors_Click(object sender, RoutedEventArgs e)
+        {
+            var defaultSettings = new Settings();
+            isInitialized = false;
+            ColorPickerLightSquares.SelectedColor = defaultSettings.LightSquaresColor.ToColor();
+            ColorPickerDarkSquares.SelectedColor = defaultSettings.DarkSquaresColor.ToColor();
+            ColorPickerBackgroundColor.SelectedColor = defaultSettings.BackgroundColor.ToColor();
+            ColorPickerHighlightSquares.SelectedColor = defaultSettings.HighlightColor.ToColor();
+
+            Settings.Instance.LightSquaresColor = defaultSettings.LightSquaresColor;
+            Settings.Instance.DarkSquaresColor = defaultSettings.DarkSquaresColor;
+            Settings.Instance.BackgroundColor = defaultSettings.BackgroundColor;
+            Settings.Instance.HighlightColor = defaultSettings.HighlightColor;
+            Settings.Instance.Save();
+            MainWindow.W_INSTANCE.Refresh();
+
+            isInitialized = true;
         }
     }
 }

@@ -106,7 +106,7 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die None ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Color ähnelt.
         /// </summary>
         public static string strBackground_None {
             get {
@@ -151,11 +151,29 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Color: ähnelt.
+        /// </summary>
+        public static string strColor {
+            get {
+                return ResourceManager.GetString("strColor", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Contributors: ähnelt.
         /// </summary>
         public static string strContributors {
             get {
                 return ResourceManager.GetString("strContributors", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Dark squares: ähnelt.
+        /// </summary>
+        public static string strDarkSquares {
+            get {
+                return ResourceManager.GetString("strDarkSquares", resourceCulture);
             }
         }
         
@@ -268,6 +286,15 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Highlighted squares: ähnelt.
+        /// </summary>
+        public static string strHighlightSquares {
+            get {
+                return ResourceManager.GetString("strHighlightSquares", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Insufficient Material! ähnelt.
         /// </summary>
         public static string strInsufficientCheckmatingMaterial {
@@ -282,6 +309,15 @@ namespace Chess.NET.Shared {
         public static string strKnight {
             get {
                 return ResourceManager.GetString("strKnight", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Light squares: ähnelt.
+        /// </summary>
+        public static string strLightSquares {
+            get {
+                return ResourceManager.GetString("strLightSquares", resourceCulture);
             }
         }
         
@@ -327,6 +363,15 @@ namespace Chess.NET.Shared {
         public static string strQueen {
             get {
                 return ResourceManager.GetString("strQueen", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Reset colors ähnelt.
+        /// </summary>
+        public static string strResetColors {
+            get {
+                return ResourceManager.GetString("strResetColors", resourceCulture);
             }
         }
         
@@ -385,11 +430,20 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Standard ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Klassisch ähnelt.
         /// </summary>
         public static string strTheme_Default {
             get {
                 return ResourceManager.GetString("strTheme_Default", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Sahne ähnelt.
+        /// </summary>
+        public static string strTheme_Sahne {
+            get {
+                return ResourceManager.GetString("strTheme_Sahne", resourceCulture);
             }
         }
         

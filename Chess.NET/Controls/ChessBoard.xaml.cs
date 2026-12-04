@@ -400,6 +400,10 @@ namespace Chess.NET.Controls
         {
             var lastMove = game.Moves.LastOrDefault();
 
+            Brush lightSquareBrush = new SolidColorBrush(Settings.Instance.LightSquaresColor.ToColor());
+            Brush darkSquareBrush = new SolidColorBrush(Settings.Instance.DarkSquaresColor.ToColor());
+            Brush highlightBrush = new SolidColorBrush(Settings.Instance.HighlightColor.ToColor());
+
             for (int rank = 8; rank >= 1; rank--)
             {
                 for (int file = 1; file <= 8; file++)
@@ -419,20 +423,24 @@ namespace Chess.NET.Controls
                     if (renderLastMoveSquares && (lastMove != null && (lastMove.From == position || lastMove.To == position)))
                     {
                         // Highlight last move squares  
-                        _squares[file - 1, rank - 1].Border.Background = (Brush)FindResource("ChessHighlightSquare");
+                        _squares[file - 1, rank - 1].Border.Background = highlightBrush;
                     }
                     else
                     {
                         bool dark = (file + (isMirrored ? (9 - rank) : rank)) % 2 == 0;
-                        _squares[file - 1, rank - 1].Border.Background = (Brush)FindResource(dark ? "ChessDarkSquare" : "ChessLightSquare");
+                        _squares[file - 1, rank - 1].Border.Background = dark ? darkSquareBrush : lightSquareBrush;
                     }
                 }
             }
         }
 
-        private void InitializeSquares()
+        public void InitializeSquares()
         {
             BoardGrid.Children.Clear();
+
+            Brush lightSquareBrush = new SolidColorBrush(Settings.Instance.LightSquaresColor.ToColor());
+            Brush darkSquareBrush = new SolidColorBrush(Settings.Instance.DarkSquaresColor.ToColor());
+            Brush highlightBrush = new SolidColorBrush(Settings.Instance.HighlightColor.ToColor());
 
             for (int rank = 8; rank >= 1; rank--)
             {
@@ -440,10 +448,7 @@ namespace Chess.NET.Controls
                 {
                     bool dark = (file + (isMirrored ? (9 - rank) : rank)) % 2 == 0;
 
-                    var square = new Border
-                    {
-                        Background = (Brush)FindResource(dark ? "ChessDarkSquare" : "ChessLightSquare")
-                    };
+                    var square = new Border { Background = dark ? darkSquareBrush : lightSquareBrush };
 
                     if (isMirrored)
                         Grid.SetColumn(square, 8 - file);
@@ -452,7 +457,10 @@ namespace Chess.NET.Controls
 
                     Grid.SetRow(square, 8 - rank);
 
-                    var image = new Image() { Margin = new System.Windows.Thickness(10), HorizontalAlignment = System.Windows.HorizontalAlignment.Center, VerticalAlignment = System.Windows.VerticalAlignment.Center };
+                    var image = new Image() { HorizontalAlignment = System.Windows.HorizontalAlignment.Center, VerticalAlignment = System.Windows.VerticalAlignment.Center };
+                    if (Settings.Instance.Theme != Shared.Model.Theme.Sahne)
+                        image.Margin = new System.Windows.Thickness(10);
+
                     Grid grid = new Grid();
                     RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.Fant);
                     square.Child = grid;
