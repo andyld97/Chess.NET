@@ -191,7 +191,7 @@
     <value />
   </data>
   <data name="strStockfish_Explanation" xml:space="preserve">
-    <value>Stockfish ist eine UCI-Chess Engine gegen die Sie spielen können! Weitere Informationen und den Download gibt es</value>
+    <value>Stockfish ist eine UCI-Schach-Engine, gegen die Sie spielen können! Sie ist nicht Teil dieser App und muss separat heruntergeladen werden. Weitere Informationen und den Download gibt es</value>
   </data>
   <data name="strHere" xml:space="preserve">
     <value>hier</value>
@@ -258,5 +258,8 @@
   </data>
   <data name="strPlayer" xml:space="preserve">
     <value>Spieler</value>
+  </data>
+  <data name="strAbout_Stockfish" xml:space="preserve">
+    <value>(GPL-3.0, nicht enthalten, separater Download)</value>
   </data>
 </root>

@@ -1,5 +1,6 @@
 ﻿using System.Reflection;
 using System.Windows;
+using System.Windows.Documents;
 
 namespace Chess.NET.Controls.Dialogs
 {
@@ -29,6 +30,11 @@ namespace Chess.NET.Controls.Dialogs
         private void LnkGitHub_Click(object sender, RoutedEventArgs e)
         {
             Helper.OpenHyperlink(LnkGitHub.NavigateUri.ToString());
+        }
+
+        private void Hyperlink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+            Helper.OpenHyperlink((sender as Hyperlink).NavigateUri.ToString());
         }
     }
 }

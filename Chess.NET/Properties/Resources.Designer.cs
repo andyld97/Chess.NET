@@ -61,6 +61,15 @@ namespace Chess.NET.Properties {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die (GPL-3.0, not included, separate download) ähnelt.
+        /// </summary>
+        public static string strAbout_Stockfish {
+            get {
+                return ResourceManager.GetString("strAbout_Stockfish", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Auto Promote To Queen ähnelt.
         /// </summary>
         public static string strAutoPromote {
@@ -466,7 +475,7 @@ namespace Chess.NET.Properties {
         }
         
         /// <summary>
-        ///   Sucht eine lokalisierte Zeichenfolge, die Stockfish is a UCI chess engine that you can play against! Further information and downloads are available ähnelt.
+        ///   Sucht eine lokalisierte Zeichenfolge, die Stockfish is a UCI chess engine that you can play against! It is not part of this App and has to be downloaded separately. Further information and downloads are available ähnelt.
         /// </summary>
         public static string strStockfish_Explanation {
             get {

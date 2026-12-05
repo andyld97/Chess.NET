@@ -21,8 +21,11 @@ public partial class SettingsDialog : ContentPage
         {
             var theme = ThemePicker.SelectedItem as string;
 
-            if (theme == Shared.Resources.strTheme_Default) return Shared.Model.Theme.Default;
-            if (theme == Shared.Resources.strTheme_Comic) return Shared.Model.Theme.Comic;
+            if (theme == Shared.Resources.strTheme_Default) 
+                return Shared.Model.Theme.Default;
+
+            if (theme == Shared.Resources.strTheme_Comic)
+                return Shared.Model.Theme.Comic;
 
             return Shared.Model.Theme.Sahne;
         }

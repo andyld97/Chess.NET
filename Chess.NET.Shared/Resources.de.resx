@@ -285,4 +285,10 @@
   <data name="strDesign" xml:space="preserve">
     <value>Darstellung</value>
   </data>
+  <data name="strAbout_Sahne" xml:space="preserve">
+    <value>(Schachfiguren) von BarioIsCoding</value>
+  </data>
+  <data name="strAbout_Projects" xml:space="preserve">
+    <value>Verwende Projekte</value>
+  </data>
 </root>

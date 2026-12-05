@@ -7,7 +7,7 @@
         xmlns:res="clr-namespace:Chess.NET.Properties"
         mc:Ignorable="d" WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
         xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
-        Title="{x:Static sharedres:Resources.strAbout}" Width="300" SizeToContent="Height">
+        Title="{x:Static sharedres:Resources.strAbout}" Width="400" SizeToContent="Height">
     <Grid Margin="5,5,5,20">
         <StackPanel>
             <Image Source="../../resources/images/logo.png" Width="200" Margin="0,15,0,0"/>
@@ -26,7 +26,7 @@
                 
                 <Run Text=" | " />
                 
-                <Hyperlink x:Name="LnkGitHub" Click="LnkGitHub_Click" NavigateUri="https://github.com/andyld97/Chess.NET">
+                <Hyperlink x:Name="LnkGitHub" Click="LnkGitHub_Click" NavigateUri="https://openchess.de">
                     <TextBlock Text="GitHub" />
                 </Hyperlink>
                
@@ -41,11 +41,22 @@
                 <Run Text="{x:Static sharedres:Resources.strLLisydra}" />                
                 
                 <LineBreak />
+                <LineBreak />
+                
+                <Run Text="{x:Static sharedres:Resources.strAbout_Projects}" FontWeight="Bold" />
+                <LineBreak />
+                  
+                <Hyperlink NavigateUri="https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces" RequestNavigate="Hyperlink_RequestNavigate">Sahne</Hyperlink>
+                <Run Text="{x:Static sharedres:Resources.strAbout_Sahne}" />
+                <LineBreak />
+                <Hyperlink NavigateUri="https://github.com/official-stockfish/Stockfish" RequestNavigate="Hyperlink_RequestNavigate">Stockfish</Hyperlink>
+                <Run Text="{x:Static res:Resources.strAbout_Stockfish}" />                                                                      
+                <LineBreak />
                 <LineBreak />                
                 
                 <Run x:Name="TextVersion" Text="Version 1.0.0" FontWeight="Bold" />
                 <LineBreak />
-                <Run x:Name="TextService" Text="Powered by .NET 10.0.14" />
+                <Run x:Name="TextService" Text="Powered by .NET 10.0.15" />
             </TextBlock>
         </StackPanel>
     </Grid>

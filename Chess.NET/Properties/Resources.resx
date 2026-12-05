@@ -193,7 +193,7 @@
     <comment>@Invariant</comment>
   </data>
   <data name="strStockfish_Explanation" xml:space="preserve">
-    <value>Stockfish is a UCI chess engine that you can play against! Further information and downloads are available</value>
+    <value>Stockfish is a UCI chess engine that you can play against! It is not part of this App and has to be downloaded separately. Further information and downloads are available</value>
   </data>
   <data name="strHere" xml:space="preserve">
     <value>here</value>
@@ -269,5 +269,8 @@
   <data name="strBots" xml:space="preserve">
     <value>Bots</value>
     <comment>@Invariant</comment>
+  </data>
+  <data name="strAbout_Stockfish" xml:space="preserve">
+    <value>(GPL-3.0, not included, separate download)</value>
   </data>
 </root>

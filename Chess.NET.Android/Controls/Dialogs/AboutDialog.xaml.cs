@@ -27,6 +27,11 @@ public partial class AboutDialog : ContentPage
         await Launcher.OpenAsync("https://linktr.ee/lisydra");
     }
 
+    private async void TapGestureRecognizer_Tapped_3(object sender, TappedEventArgs e)
+    {
+        await Launcher.OpenAsync("https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces");
+    }
+
     private async void DialogHeader_CloseRequested(object sender, EventArgs e)
     {
         await Navigation.PopModalAsync();

@@ -269,4 +269,10 @@
   <data name="strDesign" xml:space="preserve">
     <value>Design</value>
   </data>
+  <data name="strAbout_Sahne" xml:space="preserve">
+    <value>(chess pieces) by BarioIsCoding</value>
+  </data>
+  <data name="strAbout_Projects" xml:space="preserve">
+    <value>Third-party projects</value>
+  </data>
 </root>

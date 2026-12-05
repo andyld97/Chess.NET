@@ -70,6 +70,24 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Third-party projects ähnelt.
+        /// </summary>
+        public static string strAbout_Projects {
+            get {
+                return ResourceManager.GetString("strAbout_Projects", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die (chess pieces) by BarioIsCoding ähnelt.
+        /// </summary>
+        public static string strAbout_Sahne {
+            get {
+                return ResourceManager.GetString("strAbout_Sahne", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Programmed by Andreas Leopold ähnelt.
         /// </summary>
         public static string strAboutLine1 {

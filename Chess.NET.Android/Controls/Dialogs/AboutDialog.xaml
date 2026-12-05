@@ -41,6 +41,19 @@
                                 </Span.GestureRecognizers>
                             </Span>
                             <Span Text="{x:Static sharedres:Resources.strLLisydra}" />
+
+                            <Span Text="&#10;&#10;" />
+
+                            <Span Text="{x:Static sharedres:Resources.strAbout_Projects}" FontAttributes="Bold" />
+                            <Span Text="&#10;" />
+                            <Span x:Name="LnkSahne" Text="Sahne" TextColor="#3B82F6" TextDecorations="Underline">
+                                <Span.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="TapGestureRecognizer_Tapped_3" />
+                                </Span.GestureRecognizers>
+                            </Span>
+                            <Span Text=" " />
+                            <Span Text="{x:Static sharedres:Resources.strAbout_Sahne}" />
+
                             <Span Text="&#10;&#10;" />
 
                             <Span x:Name="TextVersion" Text="Version 1.0.0" FontAttributes="Bold" />
