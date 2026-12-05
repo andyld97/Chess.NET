@@ -29,7 +29,11 @@ It includes (almost) full game rules, custom bot logic, and even the ability to 
 
 ### Requirements
 - `stockfish.exe` if you want to play against the engine!
-
+  
 ### Contributors
-
 - [Lisydra](https://linktr.ee/lisydra) (Illustrator of the comic figures)
+
+### Credits
+
+- [Sahne](https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces) chess pieces by BarioIsCoding (MIT-0), inspired by sadsnake1's Staunty and Tatiana
+- [Stockfish](https://github.com/official-stockfish/Stockfish) chess engine (GPL-3.0). Stockfish is not part of Chess.NET; it can optionally be downloaded via a button in the app.
