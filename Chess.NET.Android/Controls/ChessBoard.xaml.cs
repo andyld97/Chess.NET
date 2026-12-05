@@ -105,7 +105,7 @@ public partial class ChessBoard : ContentView
     {
         if (Settings.Instance.Background == Shared.Model.Background.None)
         {
-            ImgBackground.Background = new SolidColorBrush(Microsoft.Maui.Graphics.Color.FromArgb("#4D3C3C"));
+            ImgBackground.Background = new SolidColorBrush(Settings.Instance.BackgroundColor.ToColor());
             ImgBackground.Source = null;
             return;
         }
@@ -164,6 +164,10 @@ public partial class ChessBoard : ContentView
 
     public void RenderChessBoard(IBoard board, bool renderLastMoveSquares = true)
     {
+        SolidColorBrush lightSquareBrush = new SolidColorBrush(Settings.Instance.LightSquaresColor.ToColor());
+        SolidColorBrush darkSquareBrush = new SolidColorBrush(Settings.Instance.DarkSquaresColor.ToColor());
+        SolidColorBrush highlightBrush = new SolidColorBrush(Settings.Instance.HighlightColor.ToColor());
+
         var lastMove = game.Moves.LastOrDefault();
 
         for (int rank = 8; rank >= 1; rank--)
@@ -182,20 +186,23 @@ public partial class ChessBoard : ContentView
                 if (renderLastMoveSquares && (lastMove != null && (lastMove.From == position || lastMove.To == position)))
                 {
                     // Highlight last move squares  
-                    _squares[file - 1, rank - 1].Border.Background = (Brush?)Application.Current?.Resources["ChessHighlightSquare"];
+                    _squares[file - 1, rank - 1].Border.Background = highlightBrush;
                 }
                 else
                 {
                     bool dark = (file + (isMirrored ? (9 - rank) : rank)) % 2 == 0;
-                    _squares[file - 1, rank - 1].Border.Background = (Brush?)Application.Current?.Resources[dark ? "ChessDarkSquare" : "ChessLightSquare"];
+                    _squares[file - 1, rank - 1].Border.Background = dark ? darkSquareBrush : lightSquareBrush;
                 }
             }
         }
     }
 
-    private void InitializeSquares()
+    public void InitializeSquares()
     {
         BoardGrid.Children.Clear();
+
+        SolidColorBrush lightSquareBrush = new SolidColorBrush(Settings.Instance.LightSquaresColor.ToColor());
+        SolidColorBrush darkSquareBrush = new SolidColorBrush(Settings.Instance.DarkSquaresColor.ToColor());
 
         for (int rank = 8; rank >= 1; rank--)
         {
@@ -205,7 +212,7 @@ public partial class ChessBoard : ContentView
 
                 var square = new Grid
                 {
-                    Background = (Brush?)Application.Current?.Resources[dark ? "ChessDarkSquare" : "ChessLightSquare"],
+                    Background = dark ? darkSquareBrush : lightSquareBrush,
                     RowSpacing = 0,
                     ColumnSpacing = 0
                 };

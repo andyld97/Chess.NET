@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui" xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml" x:Class="Chess.NET.Android.Controls.ColorEditor">
+    <VerticalStackLayout Spacing="2">
+        <Grid>
+            <Border HeightRequest="10" Margin="14,0" StrokeThickness="0" StrokeShape="RoundRectangle 5" VerticalOptions="Center">
+                <Border.Background>
+                    <LinearGradientBrush EndPoint="1,0">
+                        <GradientStop Color="Red" Offset="0" />
+                        <GradientStop Color="Yellow" Offset="0.167" />
+                        <GradientStop Color="Lime" Offset="0.333" />
+                        <GradientStop Color="Cyan" Offset="0.5" />
+                        <GradientStop Color="Blue" Offset="0.667" />
+                        <GradientStop Color="Magenta" Offset="0.833" />
+                        <GradientStop Color="Red" Offset="1" />
+                    </LinearGradientBrush>
+                </Border.Background>
+            </Border>
+            <Slider x:Name="HueSlider" MinimumTrackColor="Transparent" MaximumTrackColor="Transparent" ThumbColor="{DynamicResource AccentColor}" ValueChanged="Slider_ValueChanged" />
+        </Grid>
+
+        <Grid>
+            <Border x:Name="SaturationTrack" HeightRequest="10" Margin="14,0" StrokeThickness="0" StrokeShape="RoundRectangle 5" VerticalOptions="Center" />
+            <Slider x:Name="SaturationSlider" MinimumTrackColor="Transparent" MaximumTrackColor="Transparent" ThumbColor="{DynamicResource AccentColor}" ValueChanged="Slider_ValueChanged" />
+        </Grid>
+
+        <Grid>
+            <Border x:Name="BrightnessTrack" HeightRequest="10" Margin="14,0" StrokeThickness="0" StrokeShape="RoundRectangle 5" VerticalOptions="Center" />
+            <Slider x:Name="BrightnessSlider" MinimumTrackColor="Transparent" MaximumTrackColor="Transparent" ThumbColor="{DynamicResource AccentColor}" ValueChanged="Slider_ValueChanged" />
+        </Grid>
+
+        <Grid>
+            <Border x:Name="AlphaTrack" HeightRequest="10" Margin="14,0" StrokeThickness="0" StrokeShape="RoundRectangle 5" VerticalOptions="Center" />
+            <Slider x:Name="AlphaSlider" MinimumTrackColor="Transparent" MaximumTrackColor="Transparent" ThumbColor="{DynamicResource AccentColor}" ValueChanged="Slider_ValueChanged" />
+        </Grid>
+    </VerticalStackLayout>
+</ContentView>

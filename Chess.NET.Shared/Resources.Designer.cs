@@ -178,6 +178,15 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Design ähnelt.
+        /// </summary>
+        public static string strDesign {
+            get {
+                return ResourceManager.GetString("strDesign", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Disconnect! ähnelt.
         /// </summary>
         public static string strDisconnect {
@@ -282,6 +291,15 @@ namespace Chess.NET.Shared {
         public static string strGameOver_WinMessage {
             get {
                 return ResourceManager.GetString("strGameOver_WinMessage", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die General ähnelt.
+        /// </summary>
+        public static string strGeneral {
+            get {
+                return ResourceManager.GetString("strGeneral", resourceCulture);
             }
         }
         

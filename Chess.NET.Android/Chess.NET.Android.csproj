@@ -88,6 +88,9 @@
 	  <MauiXaml Update="Controls\ChessBoard.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Controls\ColorEditor.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Controls\Dialogs\AboutDialog.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>

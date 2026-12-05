@@ -263,4 +263,10 @@
     <value>Sahne</value>
     <comment>@Invariant</comment>
   </data>
+  <data name="strGeneral" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="strDesign" xml:space="preserve">
+    <value>Design</value>
+  </data>
 </root>

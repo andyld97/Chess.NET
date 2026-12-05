@@ -1,44 +1,98 @@
 <?xml version="1.0" encoding="utf-8" ?>
-<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui" 
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-             x:Class="Chess.NET.Android.Controls.Dialogs.SettingsDialog"
-             xmlns:res="clr-namespace:Chess.NET.Android.Properties"
-             xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
-             xmlns:controls="clr-namespace:Chess.NET.Android.Controls"
-             xmlns:dialogs="clr-namespace:Chess.NET.Android.Controls.Dialogs"
-             BackgroundColor="#80000000">
+             x:Class="Chess.NET.Android.Controls.Dialogs.SettingsDialog" 
+             xmlns:res="clr-namespace:Chess.NET.Android.Properties" 
+             xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared" 
+             xmlns:controls="clr-namespace:Chess.NET.Android.Controls" 
+             xmlns:dialogs="clr-namespace:Chess.NET.Android.Controls.Dialogs" SizeChanged="Dialog_SizeChanged" BackgroundColor="#80000000">
     <Border Background="{DynamicResource BackgroundColor}" StrokeShape="RoundRectangle" StrokeThickness="2" Stroke="{DynamicResource AccentColor}" Padding="20" WidthRequest="300" HorizontalOptions="Center" VerticalOptions="Center">
-        <VerticalStackLayout Spacing="6">
-            <dialogs:DialogHeader Title="{x:Static res:Resources.strSettings}" CloseRequested="DialogHeader_CloseRequested" />
+        <ScrollView x:Name="DialogScroll">
+            <VerticalStackLayout x:Name="DialogContent" Spacing="6" VerticalOptions="Start" SizeChanged="Dialog_SizeChanged">
+                <dialogs:DialogHeader Title="{x:Static res:Resources.strSettings}" CloseRequested="DialogHeader_CloseRequested" />
 
-            <VerticalStackLayout Padding="4" Spacing="6" Margin="0,15,0,0" >
-                <Label Text="{x:Static sharedres:Resources.strTheme_Title}" TextColor="{DynamicResource TextColor}" FontSize="14" />
-                <Picker x:Name="ThemePicker" Title="{x:Static sharedres:Resources.strTheme}" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="6" Margin="0,10,0,0">
+                    <Button x:Name="ButtonTabGeneral" Text="{x:Static sharedres:Resources.strGeneral}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Clicked="ButtonTabGeneral_Clicked" />
+                    <Button x:Name="ButtonTabColors" Grid.Column="1" Text="{x:Static sharedres:Resources.strDesign}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Opacity="0.5" Clicked="ButtonTabColors_Clicked" />
+                </Grid>
+
+                <VerticalStackLayout x:Name="TabGeneral" Spacing="6">
+                    <VerticalStackLayout Padding="4" Spacing="6">
+                        <Label Text="{x:Static res:Resources.strPlayer1Name}" TextColor="{DynamicResource TextColor}" FontSize="14" />
+                        <Entry x:Name="TextPlayer1" Placeholder="{x:Static res:Resources.strPleaseEnterYourName}" TextColor="{DynamicResource TextColor}" PlaceholderColor="#6B7280" BackgroundColor="Transparent" />
+                    </VerticalStackLayout>
+
+                    <VerticalStackLayout Padding="4" Spacing="6">
+                        <Label Text="{x:Static res:Resources.strPlayer2Name}" TextColor="{DynamicResource TextColor}" FontSize="14" />
+                        <Entry x:Name="TextPlayer2" Placeholder="{x:Static res:Resources.strPleaseEnterYourName}" TextColor="{DynamicResource TextColor}" PlaceholderColor="#6B7280" BackgroundColor="Transparent" />
+                    </VerticalStackLayout>
+
+                    <controls:LabeledCheckBox x:Name="ChkShowSquareLabels" Text="{x:Static sharedres:Resources.strSquareLabels}" />
+                    <controls:LabeledCheckBox x:Name="ChkAutoPromote" Text="{x:Static res:Resources.strAutoPromote}" />
+                    <controls:LabeledCheckBox x:Name="ChkPlaySounds" Text="{x:Static res:Resources.strPlaySounds}" />
+                </VerticalStackLayout>
+
+                <VerticalStackLayout x:Name="TabColors" Spacing="8" IsVisible="False">
+                    <VerticalStackLayout Padding="4" Spacing="6">
+                        <Label Text="{x:Static sharedres:Resources.strTheme_Title}" TextColor="{DynamicResource TextColor}" FontSize="14" />
+                        <Picker x:Name="ThemePicker" Title="{x:Static sharedres:Resources.strTheme}" />
+                    </VerticalStackLayout>
+                    
+                    <VerticalStackLayout Padding="4" Spacing="6">
+                        <Label Text="{x:Static sharedres:Resources.strBackground}" TextColor="{DynamicResource TextColor}" FontSize="14" />
+                        <Picker x:Name="CmbBackground" Title="{x:Static sharedres:Resources.strBackground}" />
+                    </VerticalStackLayout>
+
+                    <Grid x:Name="PreviewArea" HeightRequest="160" WidthRequest="256" HorizontalOptions="Center">
+                        <Image x:Name="PreviewImage" Aspect="AspectFill" />
+                        <Grid x:Name="PreviewBoard" HorizontalOptions="Center" VerticalOptions="Center" RowDefinitions="34,34,34,34" ColumnDefinitions="34,34,34,34" />
+                    </Grid>
+
+                    <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto" ColumnSpacing="8" RowSpacing="8">
+                        <VerticalStackLayout Spacing="4">
+                            <Label Text="{x:Static sharedres:Resources.strLightSquares}" TextColor="{DynamicResource TextColor}" FontSize="12" />
+                            <Border x:Name="SwatchLight" HeightRequest="30" Stroke="Gray" StrokeShape="RoundRectangle 6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Swatch_Tapped" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Column="1" Spacing="4">
+                            <Label Text="{x:Static sharedres:Resources.strDarkSquares}" TextColor="{DynamicResource TextColor}" FontSize="12" />
+                            <Border x:Name="SwatchDark" HeightRequest="30" Stroke="Gray" StrokeShape="RoundRectangle 6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Swatch_Tapped" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout Grid.Row="1" Spacing="4">
+                            <Label Text="{x:Static sharedres:Resources.strHighlightSquares}" TextColor="{DynamicResource TextColor}" FontSize="12" />
+                            <Border x:Name="SwatchHighlight" HeightRequest="30" Stroke="Gray" StrokeShape="RoundRectangle 6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Swatch_Tapped" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout x:Name="BackgroundColorArea" Grid.Row="1" Grid.Column="1" Spacing="4">
+                            <Label Text="{x:Static sharedres:Resources.strColor}" TextColor="{DynamicResource TextColor}" FontSize="12" />
+                            <Border x:Name="SwatchBackground" HeightRequest="30" Stroke="Gray" StrokeShape="RoundRectangle 6">
+                                <Border.GestureRecognizers>
+                                    <TapGestureRecognizer Tapped="Swatch_Tapped" />
+                                </Border.GestureRecognizers>
+                            </Border>
+                        </VerticalStackLayout>
+                    </Grid>
+
+                    <controls:ColorEditor x:Name="Editor" ColorChanged="Editor_ColorChanged" />
+
+                    <Button x:Name="ButtonResetColors" Text="{x:Static sharedres:Resources.strResetColors}" BackgroundColor="Transparent" BorderColor="{DynamicResource AccentColor}" BorderWidth="1" TextColor="{DynamicResource TextColor}" Clicked="ButtonResetColors_Clicked" />
+                </VerticalStackLayout>
+
+                <Button x:Name="ButtonOK" Text="{x:Static res:Resources.strOK}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Clicked="ButtonOK_Clicked" />
             </VerticalStackLayout>
-
-            <VerticalStackLayout Padding="4" Spacing="6">
-                <Label Text="{x:Static sharedres:Resources.strBackground}" TextColor="{DynamicResource TextColor}" FontSize="14" />
-                <Picker x:Name="CmbBackground" Title="{x:Static sharedres:Resources.strBackground}" />
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Padding="4" Spacing="6">
-                <Label Text="{x:Static res:Resources.strPlayer1Name}" TextColor="{DynamicResource TextColor}" FontSize="14"/>
-                <Entry x:Name="TextPlayer1" Placeholder="{x:Static res:Resources.strPleaseEnterYourName}" TextColor="{DynamicResource TextColor}" PlaceholderColor="#6B7280" BackgroundColor="Transparent"/>
-            </VerticalStackLayout>
-
-            <VerticalStackLayout Padding="4" Spacing="6">
-                <Label Text="{x:Static res:Resources.strPlayer2Name}" TextColor="{DynamicResource TextColor}" FontSize="14" />
-                <Entry x:Name="TextPlayer2" Placeholder="{x:Static res:Resources.strPleaseEnterYourName}" TextColor="{DynamicResource TextColor}" PlaceholderColor="#6B7280" BackgroundColor="Transparent"/>
-            </VerticalStackLayout>
-
-            
-            <controls:LabeledCheckBox x:Name="ChkShowSquareLabels" Text="{x:Static sharedres:Resources.strSquareLabels}" />
-            
-            <controls:LabeledCheckBox x:Name="ChkAutoPromote" Text="{x:Static res:Resources.strAutoPromote}" />
-
-            <controls:LabeledCheckBox x:Name="ChkPlaySounds" Text="{x:Static res:Resources.strPlaySounds}" />
-
-            <Button x:Name="ButtonOK" Text="{x:Static res:Resources.strOK}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Clicked="ButtonOK_Clicked" />
-        </VerticalStackLayout>
+        </ScrollView>
     </Border>
 </ContentPage>

@@ -382,12 +382,13 @@ namespace Chess.NET.Android
         private async void MenuItemSettings_Clicked(object sender, EventArgs e)
         {
             var dialog = new SettingsDialog();
-            dialog.OnRefrsh += Dialog_OnRefrsh;
+            dialog.OnRefresh += Dialog_OnRefresh;
             await Navigation.PushModalAsync(dialog);           
         }
 
-        private void Dialog_OnRefrsh()
+        private void Dialog_OnRefresh()
         {
+            Chessboard.InitializeSquares();
             Chessboard.RenderChessBoard(Chessboard.Game.Board);
             Chessboard.RefreshBackground();
         }

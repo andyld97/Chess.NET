@@ -120,7 +120,8 @@ namespace Chess.NET.Controls
 
         private void Area_MouseMove(object sender, MouseEventArgs e)
         {
-            if (Area.IsMouseCaptured) Pick(e.GetPosition(Area));
+            if (Area.IsMouseCaptured) 
+                Pick(e.GetPosition(Area));
         }
 
         private void Area_MouseLeftButtonUp(object sender, MouseButtonEventArgs e) => Area.ReleaseMouseCapture();

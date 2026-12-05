@@ -457,9 +457,12 @@ namespace Chess.NET.Controls
 
                     Grid.SetRow(square, 8 - rank);
 
-                    var image = new Image() { HorizontalAlignment = System.Windows.HorizontalAlignment.Center, VerticalAlignment = System.Windows.VerticalAlignment.Center };
-                    if (Settings.Instance.Theme != Shared.Model.Theme.Sahne)
-                        image.Margin = new System.Windows.Thickness(10);
+                    var image = new Image
+                    {
+                        HorizontalAlignment = System.Windows.HorizontalAlignment.Center,
+                        VerticalAlignment = System.Windows.VerticalAlignment.Center,
+                        Margin = new System.Windows.Thickness(10)
+                    };
 
                     Grid grid = new Grid();
                     RenderOptions.SetBitmapScalingMode(image, BitmapScalingMode.Fant);

@@ -40,5 +40,7 @@ namespace Chess.NET.Shared.Model
 
             return new ARGBColor((byte)(argb >> 24), (byte)(argb >> 16), (byte)(argb >> 8), (byte)argb);
         }
+
+        public string ToHex() => $"#{A:X2}{R:X2}{G:X2}{B:X2}";
     }
 }

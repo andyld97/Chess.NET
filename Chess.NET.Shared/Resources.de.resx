@@ -279,4 +279,10 @@
   <data name="strResetColors" xml:space="preserve">
     <value>Farben zurücksetzen</value>
   </data>
+  <data name="strGeneral" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="strDesign" xml:space="preserve">
+    <value>Darstellung</value>
+  </data>
 </root>

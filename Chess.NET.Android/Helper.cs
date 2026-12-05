@@ -28,6 +28,11 @@ namespace Chess.NET.Android
         {
             return ImageSource.FromFile($"{theme}_{color.ToString().ToLower()}_{type.ToString().ToLower()}.png");
         }
+
+        public static Microsoft.Maui.Graphics.Color ToColor(this ARGBColor color)
+        {
+            return Microsoft.Maui.Graphics.Color.FromArgb(color.ToHex());
+        }
     }
 
     public static class DialogHelper
