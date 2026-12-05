@@ -17,10 +17,10 @@ It includes (almost) full game rules, custom bot logic, and even the ability to 
 - Play against bots (e.g Stockfish oder Stupiod) or even online (if there are any other players)
 - Drag & Drop pieces
 - Time Control
-- You can play puzzles (currently there are only two)
+- You can play puzzles (currently there are only three)
 - Settings for your name, elo (Player 1 and Player 2) or bot settings (difficutly)
 - GUI is localized in DE/EN
-- (Almost) full chess rule implementations:
+- Full chess rule implementations:
   - EN PASSANT!
   - Choose promotion!
   - Check, checkmate, stalemate, fifty-move rule and threefold repition implemented
