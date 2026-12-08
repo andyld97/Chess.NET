@@ -17,6 +17,7 @@ namespace Chess.NET.Online.Controllers
         private readonly bool webHook_SendImages = false;
         private readonly string webHook_ImageURL = string.Empty;    
         private readonly string webHook_APIKey = string.Empty;
+        private readonly Chess.NET.Shared.Model.Theme webHook_Theme = Theme.Sahne;
 
         public GameController(ILogger<GameController> logger, IGameService gameService, WebhookAPI.Webhook webhook, IConfiguration configuration)
         {
@@ -28,6 +29,7 @@ namespace Chess.NET.Online.Controllers
             webHook_SendImages = configuration.GetValue<bool>("Webhook:Images:enabled");
             webHook_ImageURL = configuration.GetValue<string>("Webhook:Images:url") ?? string.Empty;
             webHook_APIKey = configuration.GetValue<string>("Webhook:Images:api-key") ?? string.Empty;
+            webHook_Theme = Enum.Parse<Theme>(configuration.GetValue<string>("Webhook:Images:theme") ?? "Sahne");
         }
 
         /// <summary>
@@ -135,7 +137,7 @@ namespace Chess.NET.Online.Controllers
                         {
                             var lastMove = match.Game.Moves.LastOrDefault();
                             var renderer = new Chess.NET.Shared.Renderer(64, lastMove?.From ?? null, lastMove?.To ?? null);
-                            var image = renderer.Render((match.Game.Board as Board)!, "default", match.ClientWhite.PlayerName, match.ClientWhite.PlayerElo, match.ClientBlack.PlayerName, match.ClientBlack.PlayerElo);
+                            var image = renderer.Render((match.Game.Board as Board)!, webHook_Theme, match.ClientWhite.PlayerName, match.ClientWhite.PlayerElo, match.ClientBlack.PlayerName, match.ClientBlack.PlayerElo);
 
                             _ = Task.Run(() => SendGameStatusAsync(image, $"{Math.Ceiling(match.Game.Moves.Count / 2.0)}. {move}"));
                         }

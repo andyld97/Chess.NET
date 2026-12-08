@@ -43,7 +43,7 @@ namespace Chess.NET.Shared
             this.hightlightSquare2 = hightlightSquare2;
         }
 
-        public byte[] Render(Board board, string theme, string player1Name, string player1Elo, string player2Name, string player2Elo)
+        public byte[] Render(Board board, Chess.NET.Shared.Model.Theme theme, string player1Name, string player1Elo, string player2Name, string player2Elo)
         {
             const int playerAreaOffset = 50;
 
@@ -57,7 +57,7 @@ namespace Chess.NET.Shared
             canvas.Clear(SKColors.Black);
 
             DrawBoard(canvas, playerAreaOffset);
-            DrawPieces(canvas, board, playerAreaOffset, theme);
+            DrawPieces(canvas, board, playerAreaOffset, theme.ToString().ToLower());
 
             DrawPlayerArea(canvas, width, 0, playerAreaOffset, player2Name, player2Elo);
             DrawPlayerArea(canvas, width, height - playerAreaOffset, playerAreaOffset, player1Name, player1Elo);
