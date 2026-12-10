@@ -475,7 +475,7 @@ namespace Chess.NET.Controls
 
                     if (Settings.Instance.ShowSquareLabels)
                     {
-                        if (file == 1 || (IsMirrored && file == 8))
+                        if ((!IsMirrored && file == 1) || (IsMirrored && file == 8))
                         {
                             TextBlock txtRankLabel = new TextBlock
                             {
