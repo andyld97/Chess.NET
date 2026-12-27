@@ -275,4 +275,22 @@
   <data name="strAbout_Projects" xml:space="preserve">
     <value>Third-party projects</value>
   </data>
+  <data name="strDrawByAgreement" xml:space="preserve">
+    <value>Agreement</value>
+  </data>
+  <data name="strOfferDraw" xml:space="preserve">
+    <value>Offer Draw</value>
+  </data>
+  <data name="strDrawOfferDialog_Title" xml:space="preserve">
+    <value>Draw Offer</value>
+  </data>
+  <data name="strDrawOfferDialog_Text" xml:space="preserve">
+    <value>offers a draw!</value>
+  </data>
+  <data name="strDrawOfferDialog_Accept" xml:space="preserve">
+    <value>Accept</value>
+  </data>
+  <data name="strDrawOfferDialog_Decline" xml:space="preserve">
+    <value>Decline</value>
+  </data>
 </root>

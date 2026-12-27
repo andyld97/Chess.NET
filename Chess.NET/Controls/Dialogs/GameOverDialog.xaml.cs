@@ -45,6 +45,7 @@ namespace Chess.NET.Controls.Dialogs
                 switch (gameResult)
                 {
                     case GameResult.Stalemate:                          TextDrawReason.Text = Chess.NET.Shared.Resources.strStalemate; break;
+                    case GameResult.DrawAgreed:                         TextDrawReason.Text = Chess.NET.Shared.Resources.strDrawByAgreement; break;
                     case GameResult.ThreefoldReptition:                 TextDrawReason.Text = Chess.NET.Shared.Resources.strThreefoldRepition; break;
                     case GameResult.FiftyMoveRule:                      TextDrawReason.Text = Chess.NET.Shared.Resources.strFiftyMoveRule; break;
                     case GameResult.InsufficentCheckmatingMaterial:     TextDrawReason.Text = Chess.NET.Shared.Resources.strInsufficientCheckmatingMaterial; break;

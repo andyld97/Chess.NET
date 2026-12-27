@@ -22,6 +22,9 @@ namespace Chess.NET.Shared.Netcode
         public delegate void onMatchEnds(MatchEnd matchEnd);
         public event onMatchEnds? OnMatchEnds;
 
+        public delegate void onDrawOffered();
+        public event onDrawOffered? OnDrawOffered;
+
         public delegate void onMatchTimeUpdate(MatchTimeUpdate matchTimeUpdate);
         public event onMatchTimeUpdate? OnMatchTimeUpdate;
         #endregion
@@ -51,6 +54,12 @@ namespace Chess.NET.Shared.Netcode
             connection.On<MatchTimeUpdate>("UpdatePlayerTime", async payload =>
             {
                 OnMatchTimeUpdate?.Invoke(payload);
+            });
+
+            connection.On("DrawOffered", async () =>
+            {
+                // Handle draw offered event
+                OnDrawOffered?.Invoke();
             });
 
             await connection.StartAsync();

@@ -17,7 +17,7 @@ namespace Chess.NET.Online.Controllers
         private readonly bool webHook_SendImages = false;
         private readonly string webHook_ImageURL = string.Empty;    
         private readonly string webHook_APIKey = string.Empty;
-        private readonly Chess.NET.Shared.Model.Theme webHook_Theme = Theme.Sahne;
+        private readonly Theme webHook_Theme = Theme.Sahne;
 
         public GameController(ILogger<GameController> logger, IGameService gameService, WebhookAPI.Webhook webhook, IConfiguration configuration)
         {
@@ -163,6 +163,97 @@ namespace Chess.NET.Online.Controllers
             }
         }
 
+        #region Draw Offering Handling
+
+        [HttpPost("{matchId}/{clientId}/OfferDraw")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> OfferDraw(string matchId, string clientId)
+        {
+            var match = _gameService.GetMatch(matchId);
+            if (match == null)
+                return NotFound();
+
+            await match.MatchSemaphore.WaitAsync();
+
+            try
+            {
+                if (match.Game.IsOnlineDrawOffered)
+                    return BadRequest("A draw has already been offered.");
+
+                await _gameService.OfferDrawAsync(matchId, clientId);
+
+                _logger.LogInformation($"A draw has been offered in match {matchId} by client {clientId}.");
+
+                return Ok();
+            }
+            finally
+            {
+                match.MatchSemaphore.Release();
+            }
+        }
+
+        [HttpPost("{matchId}/{clientId}/AcceptDraw")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> AcceptDraw(string matchId, string clientId)
+        {
+            var match = _gameService.GetMatch(matchId);
+            if (match == null)
+                return NotFound();
+
+            await match.MatchSemaphore.WaitAsync();
+
+            try
+            {
+                if (!match.Game.IsOnlineDrawOffered)
+                    return BadRequest("No draw has been offered.");
+
+                await _gameService.AcceptDrawAsync(matchId, clientId);
+
+                _logger.LogInformation($"The draw has been accepted in match {matchId} by client {clientId}.");
+
+                return Ok();
+            }
+            finally
+            {
+                match.MatchSemaphore.Release();
+            }
+        }
+
+        [HttpPost("{matchId}/{clientId}/DeclineDraw")]
+        [ProducesResponseType(StatusCodes.Status200OK)]
+        [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status404NotFound)]
+        public async Task<IActionResult> DeclineDraw(string matchId, string clientId)
+        {
+            var match = _gameService.GetMatch(matchId);
+            if (match == null)
+                return NotFound();
+
+            await match.MatchSemaphore.WaitAsync();
+
+            try
+            {
+                if (!match.Game.IsOnlineDrawOffered)
+                    return BadRequest("No draw has been offered.");
+
+                await _gameService.DeclineDrawAsync(matchId, clientId); 
+
+                _logger.LogInformation($"The draw has been declined in match {matchId} by client {clientId}.");
+                return Ok();
+            }
+            finally
+            {
+                match.MatchSemaphore.Release();
+            }
+        }
+
+        #endregion
+
+        #region Webhook
         private async Task<HttpResponseMessage> SendGameStatusAsync(byte[] imageBytes, string text, string fileName = "image.png")
         {
             try
@@ -185,5 +276,6 @@ namespace Chess.NET.Online.Controllers
                 return new HttpResponseMessage(System.Net.HttpStatusCode.InternalServerError);
             }
         }
+        #endregion
     }
 }

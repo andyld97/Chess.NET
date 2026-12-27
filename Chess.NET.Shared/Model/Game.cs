@@ -1,6 +1,5 @@
 ﻿using Chess.NET.Shared.Model.Bot;
 using Chess.NET.Shared.Model.Pieces;
-using System.Reflection.Emit;
 
 namespace Chess.NET.Shared.Model
 {
@@ -47,6 +46,8 @@ namespace Chess.NET.Shared.Model
         public Color PlayersTurn { get; private set; } = Color.White;
 
         public bool IsGameOver { get; private set; }
+
+        public bool IsOnlineDrawOffered { get; set; } = false;
 
         #endregion
 

@@ -17,11 +17,12 @@
         Checkmate,
         Stalemate,
         Resign,
-        Timeout,       // not implemented yet
+        Timeout,
         FiftyMoveRule,
         ThreefoldReptition,
         Disconnected,
-        InsufficentCheckmatingMaterial
+        InsufficentCheckmatingMaterial,
+        DrawAgreed,
     }
 
     public enum Theme

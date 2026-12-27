@@ -155,6 +155,7 @@ namespace Chess.NET
             {
                 ButtonRestart.IsEnabled = true;
                 ButtonResign.Visibility = Visibility.Collapsed;
+                ButtonOfferDraw.Visibility = Visibility.Collapsed;
             });
 
             await Task.Delay(250).ContinueWith(t =>
@@ -306,6 +307,8 @@ namespace Chess.NET
         private Client? client = null;
         private bool isOnlineMatch = false;
         private bool rotatedBoard = false;
+        private bool isDrawOfferedAndWaiting = false;
+
 
         private async Task StartOnlineMatchAsync()
         {
@@ -318,16 +321,35 @@ namespace Chess.NET
             ownPieceColor = null;
             currentMatchInfo = null;
             waitingQueueDialog = null;
+            isDrawOfferedAndWaiting = false;
 
             _networkClient = new SignalRClient();
             _networkClient.OnMatchFound += NetworkClient_OnMatchFound;
             _networkClient.OnMoveMade += NetworkClient_OnMoveMade;
             _networkClient.OnMatchEnds += NetworkClient_OnMatchEnds;
             _networkClient.OnMatchTimeUpdate += _networkClient_OnMatchTimeUpdate;
+            _networkClient.OnDrawOffered += _networkClient_OnDrawOffered;
 
             waitingQueueDialog = new WaitingQueueDialog() { Owner = this };
             waitingQueueDialog.Loaded += WaitingQueueDialog_Loaded;
             waitingQueueDialog.ShowDialog();  
+        }
+
+        private async void _networkClient_OnDrawOffered()
+        {
+            if (currentMatchInfo == null)
+                return;
+
+            await Dispatcher.Invoke(async () =>
+            {
+                var result = new DrawOfferDialog(currentMatchInfo.OpponentName) { Owner = this }.ShowDialog();
+                if (result == true)
+                    await APIClient.AcceptDrawAsync(currentMatchInfo.MatchId);
+                else
+                    await APIClient.DeclineDrawAsync(currentMatchInfo.MatchId);
+
+                isDrawOfferedAndWaiting = false;
+            });
         }
 
         private void _networkClient_OnMatchTimeUpdate(MatchTimeUpdate matchTimeUpdate)
@@ -365,6 +387,7 @@ namespace Chess.NET
             {
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.Visibility = Visibility.Visible;
+                ButtonOfferDraw.Visibility = Visibility.Visible;
                 isOnlineMatch = true;
                 waitingQueueDialog?.FoundMatch = true;
                 waitingQueueDialog?.Loaded -= WaitingQueueDialog_Loaded;
@@ -429,6 +452,7 @@ namespace Chess.NET
                 currentMatchInfo = null;
                 ButtonRestart.IsEnabled = true;
                 ButtonResign.Visibility = Visibility.Collapsed;
+                ButtonOfferDraw.Visibility = Visibility.Collapsed;
 
                 await _networkClient.DisconnectAsync();
 
@@ -618,6 +642,15 @@ namespace Chess.NET
 
             Settings.Instance.LastSelectedTimeControl = CmbTimeControl.SelectedIndex;
             Settings.Instance.Save();   
+        }
+
+        private async void ButtonOfferDraw_Click(object sender, RoutedEventArgs e)
+        {
+            if (!isOnlineMatch || currentMatchInfo == null || isDrawOfferedAndWaiting)
+                return;
+
+            await APIClient.OfferDrawAsync(currentMatchInfo.MatchId);
+            isDrawOfferedAndWaiting = true;
         }
     }
 }

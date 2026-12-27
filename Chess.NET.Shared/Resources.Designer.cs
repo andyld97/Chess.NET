@@ -223,6 +223,51 @@ namespace Chess.NET.Shared {
         }
         
         /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Agreement ähnelt.
+        /// </summary>
+        public static string strDrawByAgreement {
+            get {
+                return ResourceManager.GetString("strDrawByAgreement", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Accept ähnelt.
+        /// </summary>
+        public static string strDrawOfferDialog_Accept {
+            get {
+                return ResourceManager.GetString("strDrawOfferDialog_Accept", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Decline ähnelt.
+        /// </summary>
+        public static string strDrawOfferDialog_Decline {
+            get {
+                return ResourceManager.GetString("strDrawOfferDialog_Decline", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die offers a draw! ähnelt.
+        /// </summary>
+        public static string strDrawOfferDialog_Text {
+            get {
+                return ResourceManager.GetString("strDrawOfferDialog_Text", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Draw Offer ähnelt.
+        /// </summary>
+        public static string strDrawOfferDialog_Title {
+            get {
+                return ResourceManager.GetString("strDrawOfferDialog_Title", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die Error ähnelt.
         /// </summary>
         public static string strError {
@@ -363,6 +408,15 @@ namespace Chess.NET.Shared {
         public static string strLLisydra {
             get {
                 return ResourceManager.GetString("strLLisydra", resourceCulture);
+            }
+        }
+        
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge, die Offer Draw ähnelt.
+        /// </summary>
+        public static string strOfferDraw {
+            get {
+                return ResourceManager.GetString("strOfferDraw", resourceCulture);
             }
         }
         

@@ -291,4 +291,22 @@
   <data name="strAbout_Projects" xml:space="preserve">
     <value>Verwende Projekte</value>
   </data>
+  <data name="strDrawByAgreement" xml:space="preserve">
+    <value>Einigung</value>
+  </data>
+  <data name="strDrawOfferDialog_Title" xml:space="preserve">
+    <value>Remisangebot</value>
+  </data>
+  <data name="strOfferDraw" xml:space="preserve">
+    <value>Remis anbieten</value>
+  </data>
+  <data name="strDrawOfferDialog_Accept" xml:space="preserve">
+    <value>Akzeptieren</value>
+  </data>
+  <data name="strDrawOfferDialog_Decline" xml:space="preserve">
+    <value>Ablehnen</value>
+  </data>
+  <data name="strDrawOfferDialog_Text" xml:space="preserve">
+    <value>bietet Remis an!</value>
+  </data>
 </root>

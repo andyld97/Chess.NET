@@ -1,6 +1,7 @@
 ﻿using Chess.NET.Shared.Model;
 using Chess.NET.Shared.Model.Online;
 using Microsoft.AspNetCore.SignalR;
+using Microsoft.Extensions.FileSystemGlobbing;
 
 namespace Chess.NET.Online.Services
 {
@@ -12,7 +13,13 @@ namespace Chess.NET.Online.Services
 
         Match? GetMatchByClientId(string clientId);
 
-        Task EndMatchAsync(string matchId, GameResult matchResult, Color? color);
+        Task OfferDrawAsync(string matchId, string clientId);
+
+        Task AcceptDrawAsync(string matchId, string clientId);
+
+        Task DeclineDrawAsync(string matchId, string clientId);
+
+        Task EndMatchAsync(string matchId, GameResult matchResult, Color? color, bool wait = true);
     }
 
     public class GameService : IGameService
@@ -67,16 +74,17 @@ namespace Chess.NET.Online.Services
             }
             finally
             {
-                match.MatchSemaphore.Release(); 
+                match.MatchSemaphore.Release();
             }
         }
 
-        public async Task EndMatchAsync(string matchId, GameResult matchResult, Color? color)
+        public async Task EndMatchAsync(string matchId, GameResult matchResult, Color? color, bool wait = true)
         {
             var match = GetMatch(matchId);
             ArgumentNullException.ThrowIfNull(match);
 
-            await match.MatchSemaphore.WaitAsync();
+            if (wait)
+                await match.MatchSemaphore.WaitAsync();
 
             try
             {
@@ -85,6 +93,8 @@ namespace Chess.NET.Online.Services
                 string matchLog = $"[{match.ClientWhite.PlayerName} vs {match.ClientBlack.PlayerName}] ended: ";
                 if (matchResult == GameResult.Stalemate)
                     matchLog += "Stalemate (Remis)";
+                else if (matchResult == GameResult.DrawAgreed)
+                    matchLog += "Draw by agreement (Remis)";
                 else
                 {
                     string playerName = string.Empty;
@@ -111,8 +121,50 @@ namespace Chess.NET.Online.Services
             }
             finally
             {
-                match.MatchSemaphore.Release(); 
+                if (wait)
+                    match.MatchSemaphore.Release();
             }
         }
+
+        #region Draw Offering
+
+        public async Task OfferDrawAsync(string matchId, string clientId)
+        {
+            var match = GetMatch(matchId);
+
+            if (match == null) return;
+
+            string user;
+
+            if (match.ClientWhite.ClientID == clientId)
+                user = match.ClientBlack.ClientID;
+            else
+                user = match.ClientWhite.ClientID;
+
+            match.Game.IsOnlineDrawOffered = true;
+            await _hub.Clients.Users([user]).SendAsync("DrawOffered");
+        }
+
+
+        public async Task AcceptDrawAsync(string matchId, string clientId)
+        {
+            var match = GetMatch(matchId);
+
+            if (match == null || !match.Game.IsOnlineDrawOffered) return;
+
+            match.Game.IsOnlineDrawOffered = false;
+            await EndMatchAsync(matchId, GameResult.DrawAgreed, null, false);
+        }
+
+        public async Task DeclineDrawAsync(string matchId, string clientId)
+        {
+            var match = GetMatch(matchId);
+
+            if (match == null || !match.Game.IsOnlineDrawOffered) return;
+
+            match.Game.IsOnlineDrawOffered = false;
+        }
+
+        #endregion
     }
 }

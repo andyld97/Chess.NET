@@ -35,5 +35,23 @@ namespace Chess.NET.Shared.Netcode
             var response = await httpClient.PostAsync($"{Consts.SERVER_URL}/Game/{matchId}/{SignalRClient.CLIENT_ID}/Resign", new StringContent(""));
             response.EnsureSuccessStatusCode();
         }
+
+        public static async Task OfferDrawAsync(string matchId)
+        {
+            var response = await httpClient.PostAsync($"{Consts.SERVER_URL}/Game/{matchId}/{SignalRClient.CLIENT_ID}/OfferDraw", new StringContent(""));
+            response.EnsureSuccessStatusCode();
+        }
+
+        public static async Task AcceptDrawAsync(string matchId)
+        {
+            var response = await httpClient.PostAsync($"{Consts.SERVER_URL}/Game/{matchId}/{SignalRClient.CLIENT_ID}/AcceptDraw", new StringContent(""));
+            response.EnsureSuccessStatusCode();
+        }
+
+        public static async Task DeclineDrawAsync(string matchId)
+        {
+            var response = await httpClient.PostAsync($"{Consts.SERVER_URL}/Game/{matchId}/{SignalRClient.CLIENT_ID}/DeclineDraw", new StringContent(""));
+            response.EnsureSuccessStatusCode();
+        }
     }
 }
