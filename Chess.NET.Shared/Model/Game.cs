@@ -415,8 +415,11 @@ namespace Chess.NET.Shared.Model
             var groups = positions.GroupBy(p => p.GetHash());
             threefoldRepition = groups.Any(g => g.Count() >= 3);
 
-            if (threefoldRepition)
+            if (threefoldRepition && !IsGameOver)
+            {
+                IsGameOver = true;
                 OnGameOver?.Invoke(GameResult.ThreefoldReptition, null);
+            }
         }
 
         private void AddCurrentPosition()
@@ -930,6 +933,15 @@ namespace Chess.NET.Shared.Model
             var time = GetTime(timeControl);
             OnUpdatePlayerTime?.Invoke(time, time);
             ResetTimeControl();
+        }
+
+        public void EndGame()
+        {
+            lock (sync)
+            {
+                IsGameOver = true;
+                ResetTimeControl(keepTime: true);
+            }
         }
 
         public void Resign(Color color, bool isDisconnect = false)

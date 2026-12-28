@@ -1,4 +1,5 @@
-﻿using Chess.NET.Shared.Model;
+﻿using System.Collections.Concurrent;
+using Chess.NET.Shared.Model;
 using Chess.NET.Shared.Model.Online;
 using Microsoft.AspNetCore.SignalR;
 using Microsoft.Extensions.FileSystemGlobbing;
@@ -26,7 +27,7 @@ namespace Chess.NET.Online.Services
     {
         private readonly ILogger<GameService> _logger;
         private readonly IHubContext<GameHub> _hub;
-        private readonly List<Match> matches = [];
+        private readonly ConcurrentDictionary<string, Match> matches = new();
         private readonly IWebhookQueue _webhookQueue;
 
         public GameService(ILogger<GameService> logger, IHubContext<GameHub> hub, IWebhookQueue webhookQueue)
@@ -38,12 +39,12 @@ namespace Chess.NET.Online.Services
 
         public Match? GetMatch(string matchId)
         {
-            return matches.FirstOrDefault(m => m.MatchId == matchId);
+            return matches.TryGetValue(matchId, out var match) ? match : null;
         }
 
         public Match? GetMatchByClientId(string clientId)
         {
-            return matches.FirstOrDefault(p => p.ClientBlack.ClientID == clientId || p.ClientWhite.ClientID == clientId);
+            return matches.Values.FirstOrDefault(p => p.ClientBlack.ClientID == clientId || p.ClientWhite.ClientID == clientId);
         }
 
         public async Task StartMatchAsync(Match match)
@@ -61,16 +62,35 @@ namespace Chess.NET.Online.Services
                 };
                 game.OnGameOver += async delegate (GameResult result, Color? colorWon)
                 {
-                    await EndMatchAsync(match.MatchId, result, colorWon);
+                    try
+                    {
+                        await EndMatchAsync(match.MatchId, result, colorWon);
+                    }
+                    catch (Exception ex)
+                    {
+                        _logger.LogError(ex, "Failed to end match {MatchId} after game over.", match.MatchId);
+                    }
                 };
 
                 game.OnUpdatePlayerTime += async delegate (TimeSpan playerWhiteTime, TimeSpan playerBlackTime)
                 {
-                    await _hub.Clients.Users([match.ClientWhite.ClientID, match.ClientBlack.ClientID]).SendAsync("UpdatePlayerTime", new MatchTimeUpdate() { PlayerWhiteTime = playerWhiteTime, PlayerBlackTime = playerBlackTime });
+                    if (!await match.MatchSemaphore.WaitAsync(0))
+                        return;
+
+                    try
+                    {
+                        if (GetMatch(match.MatchId) == match)
+                            await _hub.Clients.Users([match.ClientWhite.ClientID, match.ClientBlack.ClientID]).SendAsync("UpdatePlayerTime", new MatchTimeUpdate() { PlayerWhiteTime = playerWhiteTime, PlayerBlackTime = playerBlackTime });
+                    }
+                    finally
+                    {
+                        match.MatchSemaphore.Release();
+                    }
                 };
 
                 match.Game = game;
-                matches.Add(match);
+                if (!matches.TryAdd(match.MatchId, match))
+                    throw new InvalidOperationException($"A match with ID '{match.MatchId}' already exists.");
             }
             finally
             {
@@ -81,14 +101,18 @@ namespace Chess.NET.Online.Services
         public async Task EndMatchAsync(string matchId, GameResult matchResult, Color? color, bool wait = true)
         {
             var match = GetMatch(matchId);
-            ArgumentNullException.ThrowIfNull(match);
+            if (match == null)
+                return;
 
             if (wait)
                 await match.MatchSemaphore.WaitAsync();
 
             try
             {
-                matches.Remove(match);
+                if (!matches.TryRemove(matchId, out var activeMatch) || activeMatch != match)
+                    return;
+
+                match.Game.EndGame();
 
                 string matchLog = $"[{match.ClientWhite.PlayerName} vs {match.ClientBlack.PlayerName}] ended: ";
                 if (matchResult == GameResult.Stalemate)

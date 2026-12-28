@@ -207,12 +207,11 @@ namespace Chess.NET.Online.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AcceptDraw(string matchId, string clientId)
         {
             var match = _gameService.GetMatch(matchId);
             if (match == null)
-                return NotFound();
+                return Ok();
 
             await match.MatchSemaphore.WaitAsync();
 
@@ -220,6 +219,9 @@ namespace Chess.NET.Online.Controllers
             {
                 if (match.GetColorByClientId(clientId) == null)
                     return Unauthorized();
+
+                if (_gameService.GetMatch(matchId) != match)
+                    return Ok();
 
                 if (!match.Game.IsOnlineDrawOffered)
                     return BadRequest("No draw has been offered.");
@@ -243,12 +245,11 @@ namespace Chess.NET.Online.Controllers
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
         [ProducesResponseType(StatusCodes.Status401Unauthorized)]
-        [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeclineDraw(string matchId, string clientId)
         {
             var match = _gameService.GetMatch(matchId);
             if (match == null)
-                return NotFound();
+                return Ok();
 
             await match.MatchSemaphore.WaitAsync();
 
@@ -256,6 +257,9 @@ namespace Chess.NET.Online.Controllers
             {
                 if (match.GetColorByClientId(clientId) == null)
                     return Unauthorized();
+
+                if (_gameService.GetMatch(matchId) != match)
+                    return Ok();
 
                 if (!match.Game.IsOnlineDrawOffered)
                     return BadRequest("No draw has been offered.");
