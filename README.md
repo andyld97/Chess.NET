@@ -37,3 +37,9 @@ It includes (almost) full game rules, custom bot logic, and even the ability to 
 
 - [Sahne](https://github.com/BarioIsCoding/Sahne-Chess-Checkers-Pieces) chess pieces by BarioIsCoding (MIT-0), inspired by sadsnake1's Staunty and Tatiana
 - [Stockfish](https://github.com/official-stockfish/Stockfish) chess engine (GPL-3.0). Stockfish is not part of Chess.NET; it can optionally be downloaded via a button in the app.
+
+### License
+
+The source code is licensed under the [MIT License](LICENSE).
+
+The audio files in `Chess.NET/resources/sounds` are not covered by the MIT License. They are subject to the Pixabay Content License, see [THIRD-PARTY-NOTICES.md](Chess.NET/resources/sounds/THIRD-PARTY-NOTICES.md).
