@@ -293,4 +293,7 @@
   <data name="strDrawOfferDialog_Decline" xml:space="preserve">
     <value>Decline</value>
   </data>
+  <data name="strDrawOfferDialog_IgnoreFutureOffers" xml:space="preserve">
+    <value>Auto-decline further draw offers</value>
+  </data>
 </root>

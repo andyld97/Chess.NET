@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              xmlns:controls="clr-namespace:Chess.NET.Android.Controls"
              xmlns:res="clr-namespace:Chess.NET.Android.Properties"
+             xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
              x:Class="Chess.NET.Android.MainPage" Background="{DynamicResource BackgroundColor}">
 
     <ContentPage.ToolbarItems>
@@ -77,6 +78,7 @@
             <StackLayout Orientation="Vertical" Grid.Row="1" Margin="5">
                 <Button x:Name="ButtonRestart" Text="{x:Static res:Resources.strStartGame}" BackgroundColor="{DynamicResource AccentColor}" Clicked="ButtonRestart_Clicked" Margin="10" />
                 <Button x:Name="ButtonResign" Text="{x:Static res:Resources.strResign}" BackgroundColor="{DynamicResource AccentColor}" Clicked="ButtonResign_Clicked" Margin="10" IsVisible="False" />
+                <Button x:Name="ButtonOfferDraw" Text="{x:Static sharedres:Resources.strOfferDraw}" BackgroundColor="{DynamicResource AccentColor}" Clicked="ButtonOfferDraw_Clicked" Margin="10" IsVisible="False" />
             </StackLayout>
         </Grid>
     </Grid>

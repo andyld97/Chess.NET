@@ -10,6 +10,8 @@ namespace Chess.NET.Controls.Dialogs
     /// </summary>
     public partial class DrawOfferDialog : Window
     {
+        public bool IgnoreFutureOffers => CheckBoxIgnoreFutureOffers.IsChecked == true;
+
         public DrawOfferDialog(string player)
         {
             InitializeComponent();

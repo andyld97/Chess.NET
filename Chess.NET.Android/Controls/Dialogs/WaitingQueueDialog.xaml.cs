@@ -3,7 +3,7 @@ namespace Chess.NET.Android.Controls.Dialogs;
 public partial class WaitingQueueDialog : ContentPage
 {
     public delegate void onWaitingQueueExited();
-    public event onWaitingQueueExited? OnWaitingQueueExited; 
+    public event onWaitingQueueExited? OnWaitingQueueExited;
 
 	public WaitingQueueDialog()
 	{

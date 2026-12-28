@@ -309,4 +309,7 @@
   <data name="strDrawOfferDialog_Text" xml:space="preserve">
     <value>bietet Remis an!</value>
   </data>
+  <data name="strDrawOfferDialog_IgnoreFutureOffers" xml:space="preserve">
+    <value>Weitere Remisangebote automatisch ablehnen</value>
+  </data>
 </root>

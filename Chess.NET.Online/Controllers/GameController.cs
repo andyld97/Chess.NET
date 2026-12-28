@@ -12,18 +12,18 @@ namespace Chess.NET.Online.Controllers
         private readonly ILogger<GameController> _logger;
         private readonly IGameService _gameService;
         private readonly IConfiguration _configuration;
-        private readonly WebhookAPI.Webhook _webhook;
+        private readonly IWebhookQueue _webhookQueue;
 
         private readonly bool webHook_SendImages = false;
         private readonly string webHook_ImageURL = string.Empty;    
         private readonly string webHook_APIKey = string.Empty;
         private readonly Theme webHook_Theme = Theme.Sahne;
 
-        public GameController(ILogger<GameController> logger, IGameService gameService, WebhookAPI.Webhook webhook, IConfiguration configuration)
+        public GameController(ILogger<GameController> logger, IGameService gameService, IWebhookQueue webhookQueue, IConfiguration configuration)
         {
             _logger = logger;
             _gameService = gameService;
-            _webhook = webhook;
+            _webhookQueue = webhookQueue;
             _configuration = configuration;
 
             webHook_SendImages = configuration.GetValue<bool>("Webhook:Images:enabled");
@@ -64,7 +64,7 @@ namespace Chess.NET.Online.Controllers
 
                 match.Game.Resign(resignColor.Value);
 
-                await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"[{match}]: Player {resignColor} resigned.", "Chess");
+                await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"[{match}]: Player {resignColor} resigned.", "Chess");
             }
             finally
             {
@@ -130,7 +130,7 @@ namespace Chess.NET.Online.Controllers
                     _logger.LogInformation($"[{match.MatchId}]: Move {move} was made by {col}!");
 
                     if (!webHook_SendImages)
-                        await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"[{match}]: Move {move} was made by {col}!", "Chess");
+                        await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"[{match}]: Move {move} was made by {col}!", "Chess");
                     else
                     {
                         try
@@ -139,7 +139,12 @@ namespace Chess.NET.Online.Controllers
                             var renderer = new Chess.NET.Shared.Renderer(64, lastMove?.From ?? null, lastMove?.To ?? null);
                             var image = renderer.Render((match.Game.Board as Board)!, webHook_Theme, match.ClientWhite.PlayerName, match.ClientWhite.PlayerElo, match.ClientBlack.PlayerName, match.ClientBlack.PlayerElo);
 
-                            _ = Task.Run(() => SendGameStatusAsync(image, $"{Math.Ceiling(match.Game.Moves.Count / 2.0)}. {move}"));
+                            var moveText = $"{Math.Ceiling(match.Game.Moves.Count / 2.0)}. {move}";
+                            await _webhookQueue.EnqueueAsync(async () =>
+                            {
+                                using var response = await SendGameStatusAsync(image, moveText);
+                                response.EnsureSuccessStatusCode();
+                            });
                         }
                         catch (Exception ex)
                         {
@@ -152,7 +157,7 @@ namespace Chess.NET.Online.Controllers
                 catch (Exception ex)
                 {
                     _logger.LogError($"[{match.MatchId}]: Move {move} by {col} not accepted: Exception during parsing! {ex.Message}");
-                    await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Error, $"[{match}]: Move {move} by {col} not accepted: Exception during parsing! {ex.Message}", "Chess");
+                    await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Error, $"[{match}]: Move {move} by {col} not accepted: Exception during parsing! {ex.Message}", "Chess");
 
                     return BadRequest(); // move cannot be parsed!
                 }
@@ -168,6 +173,7 @@ namespace Chess.NET.Online.Controllers
         [HttpPost("{matchId}/{clientId}/OfferDraw")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> OfferDraw(string matchId, string clientId)
         {
@@ -179,6 +185,9 @@ namespace Chess.NET.Online.Controllers
 
             try
             {
+                if (match.GetColorByClientId(clientId) == null)
+                    return Unauthorized();
+
                 if (match.Game.IsOnlineDrawOffered)
                     return BadRequest("A draw has already been offered.");
 
@@ -197,6 +206,7 @@ namespace Chess.NET.Online.Controllers
         [HttpPost("{matchId}/{clientId}/AcceptDraw")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> AcceptDraw(string matchId, string clientId)
         {
@@ -208,8 +218,14 @@ namespace Chess.NET.Online.Controllers
 
             try
             {
+                if (match.GetColorByClientId(clientId) == null)
+                    return Unauthorized();
+
                 if (!match.Game.IsOnlineDrawOffered)
                     return BadRequest("No draw has been offered.");
+
+                if (match.Game.OnlineDrawOfferClientId == clientId)
+                    return BadRequest("The player who offered the draw cannot accept it.");
 
                 await _gameService.AcceptDrawAsync(matchId, clientId);
 
@@ -226,6 +242,7 @@ namespace Chess.NET.Online.Controllers
         [HttpPost("{matchId}/{clientId}/DeclineDraw")]
         [ProducesResponseType(StatusCodes.Status200OK)]
         [ProducesResponseType(StatusCodes.Status400BadRequest)]
+        [ProducesResponseType(StatusCodes.Status401Unauthorized)]
         [ProducesResponseType(StatusCodes.Status404NotFound)]
         public async Task<IActionResult> DeclineDraw(string matchId, string clientId)
         {
@@ -237,10 +254,16 @@ namespace Chess.NET.Online.Controllers
 
             try
             {
+                if (match.GetColorByClientId(clientId) == null)
+                    return Unauthorized();
+
                 if (!match.Game.IsOnlineDrawOffered)
                     return BadRequest("No draw has been offered.");
 
-                await _gameService.DeclineDrawAsync(matchId, clientId); 
+                if (match.Game.OnlineDrawOfferClientId == clientId)
+                    return BadRequest("The player who offered the draw cannot decline it.");
+
+                await _gameService.DeclineDrawAsync(matchId, clientId);
 
                 _logger.LogInformation($"The draw has been declined in match {matchId} by client {clientId}.");
                 return Ok();

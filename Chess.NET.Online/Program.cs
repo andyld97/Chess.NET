@@ -15,6 +15,9 @@ builder.Services.AddOpenApi();
 builder.Services.AddSingleton<IUserIdProvider, ClientIdUserIdProvider>();
 builder.Services.AddSingleton<IMatchMakingService, MatchMakingService>();
 builder.Services.AddSingleton<IGameService, GameService>();
+builder.Services.AddSingleton<WebhookQueue>();
+builder.Services.AddSingleton<IWebhookQueue>(serviceProvider => serviceProvider.GetRequiredService<WebhookQueue>());
+builder.Services.AddHostedService(serviceProvider => serviceProvider.GetRequiredService<WebhookQueue>());
 
 string? url = builder.Configuration.GetSection("Webhook").GetValue<string>("Url");
 builder.Services.AddWebHookService(new WebhookOptions() { Application = "Chess.NET", Retry = true, Url = url });

@@ -27,13 +27,13 @@ namespace Chess.NET.Online.Services
         private readonly ILogger<GameService> _logger;
         private readonly IHubContext<GameHub> _hub;
         private readonly List<Match> matches = [];
-        private readonly WebhookAPI.Webhook _webhook;
+        private readonly IWebhookQueue _webhookQueue;
 
-        public GameService(ILogger<GameService> logger, IHubContext<GameHub> hub, WebhookAPI.Webhook webhook)
+        public GameService(ILogger<GameService> logger, IHubContext<GameHub> hub, IWebhookQueue webhookQueue)
         {
             _logger = logger;
             _hub = hub;
-            _webhook = webhook;
+            _webhookQueue = webhookQueue;
         }
 
         public Match? GetMatch(string matchId)
@@ -117,7 +117,7 @@ namespace Chess.NET.Online.Services
                 // Notify clients that the match has ended
                 await _hub.Clients.Users([match.ClientWhite.ClientID, match.ClientBlack.ClientID]).SendAsync("GameOver", matchEnd);
 
-                await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"Game Over: {matchLog}", "Chess");
+                await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"Game Over: {matchLog}", "Chess");
             }
             finally
             {
@@ -142,7 +142,17 @@ namespace Chess.NET.Online.Services
                 user = match.ClientWhite.ClientID;
 
             match.Game.IsOnlineDrawOffered = true;
-            await _hub.Clients.Users([user]).SendAsync("DrawOffered");
+            match.Game.OnlineDrawOfferClientId = clientId;
+            try
+            {
+                await _hub.Clients.Users([user]).SendAsync("DrawOffered");
+            }
+            catch
+            {
+                match.Game.IsOnlineDrawOffered = false;
+                match.Game.OnlineDrawOfferClientId = null;
+                throw;
+            }
         }
 
 
@@ -153,6 +163,7 @@ namespace Chess.NET.Online.Services
             if (match == null || !match.Game.IsOnlineDrawOffered) return;
 
             match.Game.IsOnlineDrawOffered = false;
+            match.Game.OnlineDrawOfferClientId = null;
             await EndMatchAsync(matchId, GameResult.DrawAgreed, null, false);
         }
 
@@ -162,7 +173,12 @@ namespace Chess.NET.Online.Services
 
             if (match == null || !match.Game.IsOnlineDrawOffered) return;
 
+            var offerClientId = match.Game.OnlineDrawOfferClientId;
             match.Game.IsOnlineDrawOffered = false;
+            match.Game.OnlineDrawOfferClientId = null;
+
+            if (offerClientId != null)
+                await _hub.Clients.Users([offerClientId]).SendAsync("DrawOfferDeclined");
         }
 
         #endregion

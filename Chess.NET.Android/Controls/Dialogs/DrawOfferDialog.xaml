@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Chess.NET.Android.Controls.Dialogs.DrawOfferDialog"
+             xmlns:dialogs="clr-namespace:Chess.NET.Android.Controls.Dialogs"
+             xmlns:sharedres="clr-namespace:Chess.NET.Shared;assembly=Chess.NET.Shared"
+             Title="{x:Static sharedres:Resources.strDrawOfferDialog_Title}" BackgroundColor="#80000000">
+    <Border Background="{DynamicResource BackgroundColor}" StrokeShape="RoundRectangle" StrokeThickness="2" Stroke="{DynamicResource AccentColor}" Padding="20" WidthRequest="340" HorizontalOptions="Center" VerticalOptions="Center">
+        <VerticalStackLayout Spacing="16">
+            <dialogs:DialogHeader Title="{x:Static sharedres:Resources.strDrawOfferDialog_Title}" CloseRequested="DialogHeader_CloseRequested" />
+
+            <Border BackgroundColor="#E8E8E8" StrokeThickness="0" StrokeShape="RoundRectangle 16" Padding="12,8" HorizontalOptions="Center">
+                <HorizontalStackLayout Spacing="10">
+                    <Image x:Name="ImgKingWhite" HeightRequest="80" />
+                    <Image x:Name="ImgKingBlack" HeightRequest="80" />
+                </HorizontalStackLayout>
+            </Border>
+
+            <Label HorizontalTextAlignment="Center" FontSize="20">
+                <Label.FormattedText>
+                    <FormattedString>
+                        <Span x:Name="TextPlayer" Text="Player" FontAttributes="Bold" />
+                        <Span Text=" " />
+                        <Span Text="{x:Static sharedres:Resources.strDrawOfferDialog_Text}" />
+                    </FormattedString>
+                </Label.FormattedText>
+            </Label>
+
+            <VerticalStackLayout Spacing="8">
+                <Grid ColumnDefinitions="Auto,*" ColumnSpacing="2" HorizontalOptions="Fill">
+                    <CheckBox x:Name="CheckBoxIgnoreFutureOffers" VerticalOptions="Center" />
+                    <Label Grid.Column="1" Text="{x:Static sharedres:Resources.strDrawOfferDialog_IgnoreFutureOffers}" FontSize="12" VerticalTextAlignment="Center" LineBreakMode="WordWrap" HorizontalOptions="Fill">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="IgnoreFutureOffersLabel_Tapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+                <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+                    <Button Text="{x:Static sharedres:Resources.strDrawOfferDialog_Accept}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Clicked="ButtonAccept_Clicked" />
+                    <Button Text="{x:Static sharedres:Resources.strDrawOfferDialog_Decline}" BackgroundColor="{DynamicResource AccentColor}" TextColor="{DynamicResource TextColor}" Clicked="ButtonDecline_Clicked" />
+                </HorizontalStackLayout>
+            </VerticalStackLayout>
+        </VerticalStackLayout>
+    </Border>
+</ContentPage>

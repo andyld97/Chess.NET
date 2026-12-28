@@ -14,15 +14,15 @@ namespace Chess.NET.Online.Controllers
         private readonly IHubContext<GameHub> _hub;
         private readonly ILogger<QueueController> _logger;
         private readonly IGameService _gameService;
-        private readonly WebhookAPI.Webhook _webhook;
+        private readonly IWebhookQueue _webhookQueue;
 
-        public QueueController(ILogger<QueueController> logger, IMatchMakingService matchmaking, IHubContext<GameHub> hub, IGameService gameService, WebhookAPI.Webhook webhook)
+        public QueueController(ILogger<QueueController> logger, IMatchMakingService matchmaking, IHubContext<GameHub> hub, IGameService gameService, IWebhookQueue webhookQueue)
         {
             _logger = logger;
             _matchmaking = matchmaking;
             _hub = hub;
             _gameService = gameService;
-            _webhook = webhook;
+            _webhookQueue = webhookQueue;
         }
 
         /// <summary>
@@ -43,7 +43,7 @@ namespace Chess.NET.Online.Controllers
 
             var match = _matchmaking.Join(client);
 
-            await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"Client {client.PlayerName} joined the queue. Queue-Count: {_matchmaking.GetQueueLength()}", "Chess");
+            await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"Client {client.PlayerName} joined the queue. Queue-Count: {_matchmaking.GetQueueLength()}", "Chess");
 
             if (match != null)
             {
@@ -51,7 +51,7 @@ namespace Chess.NET.Online.Controllers
 
                 _logger.LogInformation($"Found match: {match.ClientWhite.PlayerName} [WHITE] vs {match.ClientBlack.PlayerName} [BLACK]: {match.TimeControl}");
 
-                await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"Found match: {match.ClientWhite.PlayerName} [WHITE] vs {match.ClientBlack.PlayerName} [BLACK]: {match.TimeControl}", "Chess");
+                await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"Found match: {match.ClientWhite.PlayerName} [WHITE] vs {match.ClientBlack.PlayerName} [BLACK]: {match.TimeControl}", "Chess");
    
                 MatchInfo matchInfoWhite = new MatchInfo
                 {
@@ -94,7 +94,7 @@ namespace Chess.NET.Online.Controllers
         public async Task<IActionResult> Leave([FromBody] Client client)
         {
             _matchmaking.Leave(client.ClientID, "Client left Queue");
-            await _webhook.PostWebHookAsync(WebhookAPI.Webhook.LogLevel.Info, $"Client {client.PlayerName} left the queue. Queue-Count: {_matchmaking.GetQueueLength()}", "Chess");
+            await _webhookQueue.EnqueueAsync(WebhookAPI.Webhook.LogLevel.Info, $"Client {client.PlayerName} left the queue. Queue-Count: {_matchmaking.GetQueueLength()}", "Chess");
             return Ok();
         }
 

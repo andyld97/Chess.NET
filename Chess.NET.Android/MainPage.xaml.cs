@@ -51,6 +51,11 @@ namespace Chess.NET.Android
                 {
                     ButtonRestart.IsEnabled = true;
                     ButtonResign.IsVisible = false;
+                    ButtonOfferDraw.IsVisible = false;
+                    ButtonOfferDraw.IsEnabled = true;
+                    isDrawOfferedAndWaiting = false;
+                    ignoreDrawOffersForCurrentMatch = false;
+                    isHandlingDrawOffer = false;
                     currentMatchInfo = null;
                     client = null;
                     ownPieceColor = null;
@@ -102,6 +107,9 @@ namespace Chess.NET.Android
         private Shared.Model.Color? ownPieceColor = null;
         private MatchInfo? currentMatchInfo = null;
         private bool isOnlineMatch = false;
+        private bool isDrawOfferedAndWaiting = false;
+        private bool ignoreDrawOffersForCurrentMatch = false;
+        private bool isHandlingDrawOffer = false;
         private bool rotatedBoard = false;
         private WaitingQueueDialog? waitingQueueDialog = null;
      
@@ -115,12 +123,17 @@ namespace Chess.NET.Android
 
             ownPieceColor = null;
             currentMatchInfo = null;
+            isDrawOfferedAndWaiting = false;
+            ignoreDrawOffersForCurrentMatch = false;
+            isHandlingDrawOffer = false;
 
             _networkClient = new SignalRClient();
             _networkClient.OnMatchFound += _networkClient_OnMatchFound;
             _networkClient.OnMoveMade += _networkClient_OnMoveMade;
             _networkClient.OnMatchEnds += _networkClient_OnMatchEnds;
             _networkClient.OnMatchTimeUpdate += _networkClient_OnMatchTimeUpdate;
+            _networkClient.OnDrawOffered += _networkClient_OnDrawOffered;
+            _networkClient.OnDrawOfferDeclined += _networkClient_OnDrawOfferDeclined;
 
             try
             {
@@ -147,6 +160,59 @@ namespace Chess.NET.Android
             Chessboard.Game.PlayerBlackTime = matchTimeUpdate.PlayerBlackTime;
 
             Game_OnUpdatePlayerTime(matchTimeUpdate.PlayerWhiteTime, matchTimeUpdate.PlayerBlackTime);
+        }
+
+        private void _networkClient_OnDrawOffered()
+        {
+            MainThread.BeginInvokeOnMainThread(async () => await HandleDrawOfferAsync());
+        }
+
+        private async Task HandleDrawOfferAsync()
+        {
+            var matchInfo = currentMatchInfo;
+            if (!isOnlineMatch || matchInfo is null || isHandlingDrawOffer)
+                return;
+
+            isHandlingDrawOffer = true;
+            try
+            {
+                if (ignoreDrawOffersForCurrentMatch)
+                {
+                    await APIClient.DeclineDrawAsync(matchInfo.MatchId);
+                    return;
+                }
+
+                await Sound.Play(SoundType.DrawOffer);
+
+                var dialog = new DrawOfferDialog(matchInfo.OpponentName);
+                await Navigation.PushModalAsync(dialog);
+                var accepted = await dialog.WaitForResultAsync();
+
+                if (accepted)
+                    await APIClient.AcceptDrawAsync(matchInfo.MatchId);
+                else
+                    await APIClient.DeclineDrawAsync(matchInfo.MatchId);
+
+                if (dialog.IgnoreFutureOffers)
+                    ignoreDrawOffersForCurrentMatch = true;
+            }
+            catch (Exception ex)
+            {
+                await DialogHelper.ShowErrorAsync(ex.Message, Shared.Resources.strError);
+            }
+            finally
+            {
+                isHandlingDrawOffer = false;
+            }
+        }
+
+        private void _networkClient_OnDrawOfferDeclined()
+        {
+            MainThread.BeginInvokeOnMainThread(() =>
+            {
+                isDrawOfferedAndWaiting = false;
+                ButtonOfferDraw.IsEnabled = true;
+            });
         }
 
         private async void WaitingQueueDialog_OnWaitingQueueExited()
@@ -177,6 +243,11 @@ namespace Chess.NET.Android
                     playerWon = currentMatchInfo?.OpponentName ?? string.Empty;
 
                 ButtonRestart.IsEnabled = true;
+                ButtonOfferDraw.IsVisible = false;
+                ButtonOfferDraw.IsEnabled = true;
+                isDrawOfferedAndWaiting = false;
+                ignoreDrawOffersForCurrentMatch = false;
+                isHandlingDrawOffer = false;
                 Chessboard.ResetOnline();
                 if (_networkClient != null)
                     await _networkClient.DisconnectAsync();
@@ -188,6 +259,8 @@ namespace Chess.NET.Android
                         // Only consider sounds that are normally not played using the Game-Class
                         if (matchEnd.Result == GameResult.Disconnected || matchEnd.Result == GameResult.Resign || matchEnd.Result == GameResult.Timeout)
                             await Sound.Play(SoundType.Checkmate);
+                        else if (matchEnd.Result == GameResult.DrawAgreed)
+                            await Sound.Play(SoundType.Stalemate);
 
                         string playerWon = string.Empty;
 
@@ -224,7 +297,14 @@ namespace Chess.NET.Android
             {
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.IsVisible = true;
+                ButtonOfferDraw.IsVisible = true;
+                ButtonOfferDraw.IsEnabled = true;
+                isDrawOfferedAndWaiting = false;
+                ignoreDrawOffersForCurrentMatch = false;
+                isHandlingDrawOffer = false;
+                currentMatchInfo = match;
                 isOnlineMatch = true;
+                await Sound.Play(SoundType.StartGame);
                 await Navigation.PopModalAsync();
 
                 if (match.ClientColor == Chess.NET.Shared.Model.Color.Black)
@@ -248,7 +328,6 @@ namespace Chess.NET.Android
                     ownPieceColor = Shared.Model.Color.White;
                 }
 
-                currentMatchInfo = match;
                 Chessboard.Game.StartNewGame(null, true, match.TimeControl);
                 Chessboard.RenderChessBoard(Chessboard.Game.Board, false);
                 Chessboard.SetOnline(ownPieceColor.Value);
@@ -285,6 +364,7 @@ namespace Chess.NET.Android
             }
             else
             {
+                await Sound.Play(SoundType.StartGame);
                 if (result.Item1 == 1)
                 {
                     opponent = new StupidoBot();
@@ -370,6 +450,25 @@ namespace Chess.NET.Android
             catch (Exception ex)
             {
                 await DialogHelper.ShowErrorAsync(string.Format(Shared.Resources.strFailedToResign, ex.Message), Shared.Resources.strError);
+            }
+        }
+
+        private async void ButtonOfferDraw_Clicked(object sender, EventArgs e)
+        {
+            if (!isOnlineMatch || currentMatchInfo is null || isDrawOfferedAndWaiting)
+                return;
+
+            isDrawOfferedAndWaiting = true;
+            ButtonOfferDraw.IsEnabled = false;
+            try
+            {
+                await APIClient.OfferDrawAsync(currentMatchInfo.MatchId);
+            }
+            catch (Exception ex)
+            {
+                isDrawOfferedAndWaiting = false;
+                ButtonOfferDraw.IsEnabled = true;
+                await DialogHelper.ShowErrorAsync(ex.Message, Shared.Resources.strError);
             }
         }
 

@@ -49,6 +49,8 @@ namespace Chess.NET.Shared.Model
 
         public bool IsOnlineDrawOffered { get; set; } = false;
 
+        public string? OnlineDrawOfferClientId { get; set; }
+
         #endregion
 
         #region EN PASSANT

@@ -26,7 +26,9 @@ namespace Chess.NET.Android
                 SoundType.Checkmate => "checkmate.mp3",
                 SoundType.Stalemate => "stalemate.mp3",
                 SoundType.PuzzleFail => "fail.mp3",
-                SoundType.PuzzleSolved => "success.mp3",
+                SoundType.PuzzleSolved => "solved.mp3",
+                SoundType.DrawOffer => "drawoffer.mp3",
+                SoundType.StartGame => "start.mp3",
                 _ => throw new ArgumentOutOfRangeException()
             };
 

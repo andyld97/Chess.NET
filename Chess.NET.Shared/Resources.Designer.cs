@@ -248,7 +248,16 @@ namespace Chess.NET.Shared {
                 return ResourceManager.GetString("strDrawOfferDialog_Decline", resourceCulture);
             }
         }
-        
+
+        /// <summary>
+        ///   Sucht eine lokalisierte Zeichenfolge für automatische Ablehnung weiterer Remisangebote.
+        /// </summary>
+        public static string strDrawOfferDialog_IgnoreFutureOffers {
+            get {
+                return ResourceManager.GetString("strDrawOfferDialog_IgnoreFutureOffers", resourceCulture);
+            }
+        }
+
         /// <summary>
         ///   Sucht eine lokalisierte Zeichenfolge, die offers a draw! ähnelt.
         /// </summary>

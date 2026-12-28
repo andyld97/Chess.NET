@@ -317,6 +317,8 @@ namespace Chess.NET
         private bool isOnlineMatch = false;
         private bool rotatedBoard = false;
         private bool isDrawOfferedAndWaiting = false;
+        private bool ignoreDrawOffersForCurrentMatch = false;
+        private bool isHandlingDrawOffer = false;
 
 
         private async Task StartOnlineMatchAsync()
@@ -331,6 +333,8 @@ namespace Chess.NET
             currentMatchInfo = null;
             waitingQueueDialog = null;
             isDrawOfferedAndWaiting = false;
+            ignoreDrawOffersForCurrentMatch = false;
+            isHandlingDrawOffer = false;
 
             _networkClient = new SignalRClient();
             _networkClient.OnMatchFound += NetworkClient_OnMatchFound;
@@ -338,6 +342,7 @@ namespace Chess.NET
             _networkClient.OnMatchEnds += NetworkClient_OnMatchEnds;
             _networkClient.OnMatchTimeUpdate += _networkClient_OnMatchTimeUpdate;
             _networkClient.OnDrawOffered += _networkClient_OnDrawOffered;
+            _networkClient.OnDrawOfferDeclined += _networkClient_OnDrawOfferDeclined;
 
             waitingQueueDialog = new WaitingQueueDialog() { Owner = this };
             waitingQueueDialog.Loaded += WaitingQueueDialog_Loaded;
@@ -346,20 +351,50 @@ namespace Chess.NET
 
         private async void _networkClient_OnDrawOffered()
         {
-            if (currentMatchInfo == null)
-                return;
-
             await Dispatcher.Invoke(async () =>
             {
-                Sound.Play(SoundType.DrawOffer);
+                var matchInfo = currentMatchInfo;
+                if (!isOnlineMatch || matchInfo == null || isHandlingDrawOffer)
+                    return;
 
-                var result = new DrawOfferDialog(currentMatchInfo.OpponentName) { Owner = this }.ShowDialog();
-                if (result == true)
-                    await APIClient.AcceptDrawAsync(currentMatchInfo.MatchId);
-                else
-                    await APIClient.DeclineDrawAsync(currentMatchInfo.MatchId);
+                isHandlingDrawOffer = true;
+                try
+                {
+                    if (ignoreDrawOffersForCurrentMatch)
+                    {
+                        await APIClient.DeclineDrawAsync(matchInfo.MatchId);
+                        return;
+                    }
 
+                    Sound.Play(SoundType.DrawOffer);
+
+                    var dialog = new DrawOfferDialog(matchInfo.OpponentName) { Owner = this };
+                    var accepted = dialog.ShowDialog() == true;
+                    if (accepted)
+                        await APIClient.AcceptDrawAsync(matchInfo.MatchId);
+                    else
+                        await APIClient.DeclineDrawAsync(matchInfo.MatchId);
+
+                    if (dialog.IgnoreFutureOffers)
+                        ignoreDrawOffersForCurrentMatch = true;
+                }
+                catch (Exception ex)
+                {
+                    MessageBox.Show(ex.Message, Shared.Resources.strError, MessageBoxButton.OK, MessageBoxImage.Error);
+                }
+                finally
+                {
+                    isHandlingDrawOffer = false;
+                }
+            });
+        }
+
+        private void _networkClient_OnDrawOfferDeclined()
+        {
+            App.UiDispatcher.Invoke(() =>
+            {
                 isDrawOfferedAndWaiting = false;
+                ButtonOfferDraw.IsEnabled = true;
             });
         }
 
@@ -400,6 +435,10 @@ namespace Chess.NET
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.Visibility = Visibility.Visible;
                 ButtonOfferDraw.Visibility = Visibility.Visible;
+                ButtonOfferDraw.IsEnabled = true;
+                isDrawOfferedAndWaiting = false;
+                ignoreDrawOffersForCurrentMatch = false;
+                isHandlingDrawOffer = false;
                 isOnlineMatch = true;
                 waitingQueueDialog?.FoundMatch = true;
                 waitingQueueDialog?.Loaded -= WaitingQueueDialog_Loaded;
@@ -465,6 +504,10 @@ namespace Chess.NET
                 ButtonRestart.IsEnabled = true;
                 ButtonResign.Visibility = Visibility.Collapsed;
                 ButtonOfferDraw.Visibility = Visibility.Collapsed;
+                ButtonOfferDraw.IsEnabled = true;
+                isDrawOfferedAndWaiting = false;
+                ignoreDrawOffersForCurrentMatch = false;
+                isHandlingDrawOffer = false;
 
                 await _networkClient.DisconnectAsync();
 
@@ -663,8 +706,18 @@ namespace Chess.NET
             if (!isOnlineMatch || currentMatchInfo == null || isDrawOfferedAndWaiting)
                 return;
 
-            await APIClient.OfferDrawAsync(currentMatchInfo.MatchId);
             isDrawOfferedAndWaiting = true;
+            ButtonOfferDraw.IsEnabled = false;
+            try
+            {
+                await APIClient.OfferDrawAsync(currentMatchInfo.MatchId);
+            }
+            catch (Exception ex)
+            {
+                isDrawOfferedAndWaiting = false;
+                ButtonOfferDraw.IsEnabled = true;
+                MessageBox.Show(ex.Message, Shared.Resources.strError, MessageBoxButton.OK, MessageBoxImage.Error);
+            }
         }
     }
 }
