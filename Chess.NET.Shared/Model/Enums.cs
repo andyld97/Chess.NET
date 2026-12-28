@@ -9,7 +9,9 @@
         Checkmate,
         Stalemate,
         PuzzleFail,
-        PuzzleSolved
+        PuzzleSolved,
+        DrawOffer,
+        StartGame
     }
 
     public enum GameResult

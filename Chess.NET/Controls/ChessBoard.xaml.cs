@@ -131,7 +131,7 @@ namespace Chess.NET.Controls
         private Piece? _pieceToMove;
         private int clickCounter = 0;
 
-        private void ResetDrag()
+        public void ResetDrag()
         {
             DraggedImage.Visibility = Visibility.Hidden;
             clickCounter = 0;

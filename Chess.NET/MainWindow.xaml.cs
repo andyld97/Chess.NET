@@ -74,6 +74,8 @@ namespace Chess.NET
 
             isInitialized = true;
             Loaded += MainWindow_Loaded;
+
+            Sound.WarmUp();
         }
 
         private void MainWindow_Loaded(object sender, RoutedEventArgs e)
@@ -156,6 +158,8 @@ namespace Chess.NET
                 ButtonRestart.IsEnabled = true;
                 ButtonResign.Visibility = Visibility.Collapsed;
                 ButtonOfferDraw.Visibility = Visibility.Collapsed;
+                Chessboard.DisablePieces();
+                Chessboard.ResetDrag();
             });
 
             await Task.Delay(250).ContinueWith(t =>
@@ -278,12 +282,14 @@ namespace Chess.NET
                 opponent = new StockfischBot(skill, depth, Settings.Instance.StockfishPath);
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.Visibility = Visibility.Visible;
+                Sound.Play(SoundType.StartGame);
             }
             else if (CmbOpponent.SelectedIndex == 1)
             {
                 opponent = new StupidoBot();
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.Visibility = Visibility.Visible;
+                Sound.Play(SoundType.StartGame);
             }
             else if (CmbOpponent.SelectedIndex == 2)
             {
@@ -292,7 +298,10 @@ namespace Chess.NET
                 return;
             }
             else
+            {
+                Sound.Play(SoundType.StartGame);
                 opponent = null;
+            }
 
             Chessboard.Restart(opponent, (Shared.Model.TimeControl)CmbTimeControl.SelectedIndex);
             RefreshPlayerDisplay();
@@ -342,6 +351,8 @@ namespace Chess.NET
 
             await Dispatcher.Invoke(async () =>
             {
+                Sound.Play(SoundType.DrawOffer);
+
                 var result = new DrawOfferDialog(currentMatchInfo.OpponentName) { Owner = this }.ShowDialog();
                 if (result == true)
                     await APIClient.AcceptDrawAsync(currentMatchInfo.MatchId);
@@ -385,6 +396,7 @@ namespace Chess.NET
         {
             await App.UiDispatcher.Invoke(async () =>
             {
+                Sound.Play(SoundType.StartGame);
                 ButtonRestart.IsEnabled = false;
                 ButtonResign.Visibility = Visibility.Visible;
                 ButtonOfferDraw.Visibility = Visibility.Visible;
@@ -463,6 +475,8 @@ namespace Chess.NET
                         // Only consider sounds that are normally not played using the Game-Class
                         if (matchEnd.Result == GameResult.Disconnected || matchEnd.Result == GameResult.Resign || matchEnd.Result == GameResult.Timeout)
                             Sound.Play(SoundType.Checkmate);
+                        else if (matchEnd.Result == GameResult.DrawAgreed)
+                            Sound.Play(SoundType.Stalemate);
 
                         GameOverDialog gameOverDialog = new GameOverDialog(matchEnd.Result, matchEnd.ColorWins, playerWon) { Owner = this };
                         gameOverDialog.ShowDialog();
